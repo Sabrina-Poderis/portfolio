@@ -88,7 +88,7 @@ const corporateItems: PortfolioItem[] = [
         number: "01",
         title: "Código Sujo",
         meta: "Tutorial reverso de 'más' práticas de programação",
-        url: "https://sabrina-poderis.github.io/dirty-code/"
+        url: "https://sabrina-poderis.github.io/codigo-sujo/"
       },
       {
         type: "project",

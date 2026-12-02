@@ -249,38 +249,25 @@ a:focus-visible {
 
 .hero-art {
   position: relative;
-  width: min(100%, 430px);
-  aspect-ratio: 0.94;
+  width: min(100%, 340px);
   justify-self: center;
   isolation: isolate;
 }
 
-.art-orbit {
-  position: absolute;
-  inset: 9% 12% 9% 12%;
-  border: 1px solid rgb(31 32 65 / 18%);
-  border-radius: 48% 52% 47% 53% / 56% 44% 56% 44%;
-  transform: rotate(-17deg);
-}
-
-.art-orbit--two {
-  inset: 16% 4% 14% 20%;
-  border-color: rgb(31 32 65 / 12%);
-  transform: rotate(28deg);
+.portrait-card {
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: 8px 10px 0 rgb(31 32 65 / 18%);
 }
 
 .art-photo {
-  position: absolute;
-  top: 8%;
-  left: 12%;
-  width: 68%;
-  height: 56%;
   display: block;
-  border-radius: 50% 42% 48% 45% / 46% 51% 42% 54%;
-  box-shadow: 14px 18px 0 rgb(31 32 65 / 12%);
+  width: 100%;
+  aspect-ratio: 1;
   object-fit: cover;
-  object-position: center 48%;
-  transform: rotate(-5deg);
+  object-position: center;
 }
 
 .portfolio-page--corporate .art-photo {
@@ -293,9 +280,9 @@ a:focus-visible {
 
 .art-sun {
   position: absolute;
-  z-index: 1;
-  top: 10%;
-  left: 8%;
+  z-index: 2;
+  top: 14px;
+  left: -14px;
   width: 76px;
   aspect-ratio: 1;
   display: grid;
@@ -308,20 +295,12 @@ a:focus-visible {
 }
 
 .art-note {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: 0;
-  width: min(220px, 58%);
-  padding: 14px 16px 12px;
+  padding: 16px 20px 14px;
   display: grid;
   gap: 4px;
-  border: 1px solid rgb(31 32 65 / 15%);
-  border-radius: 13px;
+  border-top: 2px solid var(--ink);
   color: var(--ink);
   background: var(--accent);
-  box-shadow: 4px 5px 0 rgb(31 32 65 / 18%);
-  transform: rotate(-5deg);
 }
 
 .art-note span {
@@ -344,18 +323,6 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
-.art-stamp {
-  position: absolute;
-  right: 10%;
-  bottom: 4%;
-  font-family: var(--mono);
-  font-size: 9px;
-  line-height: 1.4;
-  text-align: center;
-  text-transform: uppercase;
-  transform: rotate(7deg);
-}
-
 .hero-index {
   position: absolute;
   right: 0;
@@ -370,37 +337,23 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
-.ticker {
-  height: 66px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  color: var(--accent-ink);
-  background: var(--accent);
-}
-
-.ticker-track {
-  width: max-content;
-  display: flex;
-  animation: ticker-scroll 38s linear infinite;
-}
-
-.ticker-track span {
-  flex: 0 0 auto;
-  font-family: var(--display);
-  font-size: 23px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  white-space: pre;
-}
-
-@keyframes ticker-scroll {
-  to { transform: translateX(-50%); }
-}
-
-.about-section,
-.work-section {
+.about-section {
   padding-block: 76px 86px;
+  color: var(--paper);
+  background: var(--blue);
+}
+
+.about-section .eyebrow {
+  color: var(--yellow);
+}
+
+.about-section .section-side-note {
+  color: rgb(255 248 231 / 70%);
+}
+
+.work-section {
+  padding-block: 62px 76px;
+  background: var(--paper-deep);
 }
 
 .section-heading {
@@ -443,7 +396,7 @@ a:focus-visible {
 
 .about-copy p {
   margin: 0 0 19px;
-  color: rgb(31 32 65 / 88%);
+  color: rgb(255 248 231 / 88%);
   font-size: 15px;
   line-height: 1.65;
 }
@@ -457,7 +410,7 @@ a:focus-visible {
 
 .skill-list span {
   padding: 7px 10px;
-  border: 1px solid rgb(31 32 65 / 23%);
+  border: 1px solid rgb(255 248 231 / 35%);
   border-radius: 999px;
   font-family: var(--mono);
   font-size: 9px;
@@ -469,18 +422,14 @@ a:focus-visible {
   display: inline-flex;
   gap: 13px;
   border-bottom: 1px solid currentColor;
-  color: var(--ink);
+  color: var(--paper);
   background: transparent;
   cursor: pointer;
   font-size: 13px;
 }
 
 .text-link span {
-  color: var(--accent);
-}
-
-.work-section {
-  padding-top: 28px;
+  color: var(--yellow);
 }
 
 .work-heading {
@@ -528,6 +477,15 @@ a:focus-visible {
 .project-card:hover {
   transform: translateY(-5px);
   box-shadow: 6px 10px 0 rgb(31 32 65 / 16%);
+}
+
+.project-card--static {
+  cursor: default;
+}
+
+.project-card--static:hover {
+  transform: none;
+  box-shadow: 4px 5px 0 rgb(31 32 65 / 18%);
 }
 
 .project-card--1 {
@@ -613,13 +571,48 @@ a:focus-visible {
   border-top: 1px solid rgb(255 248 231 / 28%);
 }
 
+.experience-timeline {
+  position: relative;
+  margin: 0;
+  padding: 8px 0 0 30px;
+  list-style: none;
+}
+
+.experience-timeline::before {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 7px;
+  width: 2px;
+  background: rgb(255 248 231 / 28%);
+  content: "";
+}
+
 .experience-item {
-  min-height: 91px;
+  position: relative;
+  min-height: 100px;
   display: grid;
-  grid-template-columns: 1fr 1.6fr 30px;
+  grid-template-columns: minmax(180px, 0.9fr) 1.4fr;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
   border-bottom: 1px solid rgb(255 248 231 / 20%);
+}
+
+.experience-item::before {
+  position: absolute;
+  top: 50%;
+  left: -29px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+  transform: translateY(-50%);
+}
+
+.experience-item:first-child::before {
+  box-shadow: 0 0 0 4px rgb(255 248 231 / 12%);
 }
 
 .experience-date {
@@ -642,13 +635,8 @@ a:focus-visible {
   font-size: 12px;
 }
 
-.experience-arrow {
-  justify-self: end;
-  color: var(--accent);
-  font-size: 20px;
-}
-
 .education-note {
+  margin-left: 30px;
   padding: 20px 0;
   display: flex;
   gap: 20px;
@@ -768,6 +756,49 @@ a:focus-visible {
   font-family: var(--display);
   font-size: clamp(20px, 3vw, 28px);
   line-height: 1.1;
+}
+
+.resume-cta-section {
+  padding-block: 58px;
+  color: var(--paper);
+  background: var(--blue);
+}
+
+.resume-cta-section .eyebrow {
+  color: var(--yellow);
+}
+
+.resume-cta-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.resume-cta-copy {
+  max-width: 720px;
+}
+
+.resume-cta-copy h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(38px, 5.2vw, 62px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.resume-cta-copy > p:last-child {
+  max-width: 540px;
+  margin: 17px 0 0;
+  color: rgb(255 248 231 / 82%);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.resume-cta-button {
+  flex: 0 0 auto;
+  min-height: 52px;
 }
 
 .contact-section {
@@ -1247,7 +1278,13 @@ a:focus-visible {
   }
 
   .experience-item {
-    grid-template-columns: 0.9fr 1.4fr 24px;
+    grid-template-columns: minmax(140px, 0.9fr) 1.4fr;
+  }
+
+  .resume-cta-wrap {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 26px;
   }
 }
 
@@ -1304,16 +1341,8 @@ a:focus-visible {
   }
 
   .hero-art {
-    width: min(92%, 340px);
-    aspect-ratio: 0.82;
+    width: min(100%, 340px);
     margin-top: 2px;
-  }
-
-  .art-photo {
-    top: 6%;
-    left: 10%;
-    width: 54%;
-    height: 46%;
   }
 
   .art-sun {
@@ -1322,8 +1351,7 @@ a:focus-visible {
   }
 
   .art-note {
-    width: min(200px, 58%);
-    padding: 12px 14px 10px;
+    padding: 13px 15px 11px;
   }
 
   .art-note strong {
@@ -1339,17 +1367,12 @@ a:focus-visible {
     text-align: right;
   }
 
-  .ticker {
-    height: 55px;
-  }
-
-  .ticker-track span {
-    font-size: 19px;
-  }
-
-  .about-section,
-  .work-section {
+  .about-section {
     padding-block: 56px;
+  }
+
+  .work-section {
+    padding-block: 46px 56px;
   }
 
   .section-heading {
@@ -1383,10 +1406,6 @@ a:focus-visible {
     font-size: 14px;
   }
 
-  .work-section {
-    padding-top: 8px;
-  }
-
   .work-heading {
     align-items: start;
     flex-direction: column;
@@ -1413,9 +1432,23 @@ a:focus-visible {
   }
 
   .experience-item {
-    min-height: 100px;
-    grid-template-columns: 1fr 1.2fr 18px;
-    gap: 10px;
+    min-height: 112px;
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 5px;
+    padding-block: 14px;
+  }
+
+  .experience-timeline {
+    padding-left: 26px;
+  }
+
+  .experience-timeline::before {
+    left: 6px;
+  }
+
+  .experience-item::before {
+    left: -25px;
   }
 
   .experience-date {
@@ -1431,8 +1464,17 @@ a:focus-visible {
   }
 
   .education-note {
+    margin-left: 26px;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .resume-cta-section {
+    padding-block: 46px;
+  }
+
+  .resume-cta-copy h2 {
+    font-size: clamp(38px, 10vw, 54px);
   }
 
   .interest-grid {

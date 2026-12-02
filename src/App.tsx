@@ -189,6 +189,7 @@ export function App(): ReactNode {
           <a href="#sobre">sobre</a>
           <a href="#trabalho">{profileId === "personal" ? "criações" : "trabalho"}</a>
           <a href="#trajetoria">{profileId === "personal" ? "universo" : "trajetória"}</a>
+          {profileId === "corporate" && <a href="#curriculo">currículo</a>}
           <a href="#contato">contato</a>
         </nav>
         <div className="profile-switch" role="group" aria-label="Escolher versão do portfólio">
@@ -219,14 +220,14 @@ export function App(): ReactNode {
               Sabrina Poderis<span className="hero-period">.</span>
               <span className="hero-subtitle">
                 {profileId === "personal"
-                  ? <>Fora do briefing.<br />Dentro do mundo.</>
-                  : <>Ideias com intenção.<br />Código com cuidado.</>}
+                  ? <>Gamer de carteirinha.<br />Fã de dinossauros.</>
+                  : <>Desenvolvedora Full Stack</>}
               </span>
             </h1>
             <p className="hero-description">
               {profileId === "personal"
                 ? "Entre jogos, arte e pequenas obsessões, coleciono referências e transformo curiosidade em criação."
-                : "Crio experiências digitais acessíveis e escaláveis, conectando boas ideias a soluções que fazem sentido."}
+                : "Desenvolvo soluções full stack — do frontend ao backend — com processos organizados e documentação clara para facilitar a colaboração e a evolução dos produtos."}
             </p>
             <a className="button button-primary" href="#trabalho">
               {profileId === "personal" ? "Explore meu universo" : "Explore meu trabalho"}
@@ -238,22 +239,21 @@ export function App(): ReactNode {
             </p>
           </div>
           <div className="hero-art">
-            <div className="art-orbit art-orbit--one" />
-            <div className="art-orbit art-orbit--two" />
-            <div className="art-sun" aria-hidden="true">✳</div>
-            <img
-              className="art-photo"
-              src={`${import.meta.env.BASE_URL}assets/${profileId === "personal" ? "sabrina-personal.png" : "sabrina-professional.png"}`}
-              alt={profileId === "personal"
-                ? "Selfie de Sabrina usando óculos escuros refletivos."
-                : "Sabrina trabalhando no computador em frente a plantas."}
-            />
-            <div className="art-note">
-              <span>{profileId === "personal" ? "um mundo inteiro" : "curiosidade em movimento"}</span>
-              <strong>{profileId === "personal" ? "cabe em cada detalhe." : "começa com uma boa pergunta."}</strong>
-              <small>{profileId === "personal" ? "jogos · arte · ideias" : "produto · tecnologia · pessoas"}</small>
+            <div className="portrait-card">
+              <img
+                className="art-photo"
+                src={`${import.meta.env.BASE_URL}assets/${profileId === "personal" ? "sabrina-personal.png" : "sabrina-professional.png"}`}
+                alt={profileId === "personal"
+                  ? "Selfie de Sabrina usando óculos escuros refletivos."
+                  : "Sabrina trabalhando no computador em frente a plantas."}
+              />
+              <div className="art-note">
+                <span>{profileId === "personal" ? "um mundo inteiro" : "curiosidade em movimento"}</span>
+                <strong>{profileId === "personal" ? "cabe em cada detalhe." : "começa com uma boa pergunta."}</strong>
+                <small>{profileId === "personal" ? "jogos · arte · ideias" : "produto · tecnologia · pessoas"}</small>
+              </div>
             </div>
-            <span className="art-stamp">feito com<br />intenção</span>
+            <div className="art-sun" aria-hidden="true">✳</div>
           </div>
           <div className="hero-index" aria-hidden="true">
             <span>01 — um pouco sobre mim</span>
@@ -261,109 +261,109 @@ export function App(): ReactNode {
           </div>
         </section>
 
-        <div className="ticker" aria-label={profileId === "personal" ? "Jogar, observar, sentir, descobrir" : "Pensar, criar, conectar, repetir"}>
-          <div className="ticker-track" aria-hidden="true">
-            {Array.from({ length: 4 }, (_, index) => (
-              <span key={index}>
-                {profileId === "personal"
-                  ? "jogar / observar / sentir / descobrir / "
-                  : "pensar / criar / conectar / repetir / "}
+        <section className="about-section" id="sobre" aria-labelledby="about-title">
+          <div className="section-wrap">
+            <div className="section-heading">
+              <p className="eyebrow">01 / {profileId === "personal" ? "meu ponto de vista" : "sobre mim"}</p>
+              <span className="section-side-note">
+                {profileId === "personal" ? "curiosidade não bate ponto." : "estratégia sem curiosidade não existe."}
               </span>
-            ))}
-          </div>
-        </div>
-
-        <section className="about-section section-wrap" id="sobre" aria-labelledby="about-title">
-          <div className="section-heading">
-            <p className="eyebrow">01 / {profileId === "personal" ? "meu ponto de vista" : "sobre mim"}</p>
-            <span className="section-side-note">
-              {profileId === "personal" ? "curiosidade não bate ponto." : "estratégia sem curiosidade não existe."}
-            </span>
-          </div>
-          <div className="about-grid">
-            <h2 id="about-title">
-              {profileId === "personal"
-                ? <>O mesmo mundo.<br />Um outro ponto de vista.</>
-                : <>Prazer, Sabrina.<br />Design e código para conectar pontos.</>}
-            </h2>
-            <div className="about-copy">
-              {profileId === "personal" ? (
-                <p>{aboutParagraph?.text ?? profile.description}</p>
-              ) : (
-                <>
-                  <p>{resumeData.summary[0]} {resumeData.summary[1]}</p>
-                  <p>{resumeData.summary[2]}</p>
-                </>
-              )}
-              <div className="skill-list" aria-label="Tecnologias e ferramentas">
-                {(profileId === "personal" ? ["Jogos", "Arte pixelada", "Paleoarte", "Narrativas"] : skills.slice(0, 10)).map((skill) => (
-                  <span key={skill}>{skill}</span>
-                ))}
+            </div>
+            <div className="about-grid">
+              <h2 id="about-title">
+                {profileId === "personal"
+                  ? <>O mesmo mundo.<br />Um outro ponto de vista.</>
+                  : <>Prazer, Sabrina.<br />Design e código para conectar pontos.</>}
+              </h2>
+              <div className="about-copy">
+                {profileId === "personal" ? (
+                  <p>{aboutParagraph?.text ?? profile.description}</p>
+                ) : (
+                  <>
+                    <p>{resumeData.summary[0]} {resumeData.summary[1]}</p>
+                    <p>{resumeData.summary[2]}</p>
+                  </>
+                )}
+                <div className="skill-list" aria-label="Tecnologias e ferramentas">
+                  {(profileId === "personal" ? ["Jogos", "Arte pixelada", "Paleoarte", "Narrativas"] : skills.slice(0, 10)).map((skill) => (
+                    <span key={skill}>{skill}</span>
+                  ))}
+                </div>
               </div>
             </div>
+            {profileId === "corporate" && (
+              <button className="text-link" type="button" onClick={() => setRecommendationIndex(0)}>
+                Ler recomendações de quem trabalhou comigo <span aria-hidden="true">↗</span>
+              </button>
+            )}
           </div>
-          {profileId === "corporate" && (
-            <button className="text-link" type="button" onClick={() => setRecommendationIndex(0)}>
-              Ler recomendações de quem trabalhou comigo <span aria-hidden="true">↗</span>
-            </button>
-          )}
         </section>
 
-        <section className="work-section section-wrap" id="trabalho" aria-labelledby="work-title">
-          <div className="section-heading">
-            <p className="eyebrow">02 / {profileId === "personal" ? "meu universo" : "projetos selecionados"}</p>
-            <span className="section-side-note">{profileId === "personal" ? "em constante atualização" : "ideias que viraram experiências"}</span>
-          </div>
-          <div className="work-heading">
-            <div>
-              <h2 id="work-title">{profileId === "personal" ? "Tudo que me atravessa." : "Menos óbvio. Mais impacto."}</h2>
-              <p>{profileId === "personal" ? "Um inventário afetivo, aberto a novas descobertas." : "Projetos e experimentos feitos com curiosidade e propósito."}</p>
+        <section className="work-section" id="trabalho" aria-labelledby="work-title">
+          <div className="section-wrap">
+            <div className="section-heading">
+              <p className="eyebrow">02 / {profileId === "personal" ? "meu universo" : "projetos selecionados"}</p>
+              <span className="section-side-note">{profileId === "personal" ? "em constante atualização" : "ideias que viraram experiências"}</span>
             </div>
-            <span className="project-count">{String(projects.length).padStart(2, "0")} / projetos</span>
+            <div className="work-heading">
+              <div>
+                <h2 id="work-title">{profileId === "personal" ? "Tudo que me atravessa." : "Menos óbvio. Mais impacto."}</h2>
+                <p>{profileId === "personal" ? "Um inventário afetivo, aberto a novas descobertas." : "Projetos e experimentos feitos com curiosidade e propósito."}</p>
+              </div>
+              <span className="project-count">{String(projects.length).padStart(2, "0")} / projetos</span>
+            </div>
+            <div className="project-grid">
+              {projects.map((block, index) => {
+                if (block.type !== "project") return null;
+                const isStaticProject = block.title === "Salinha interativa";
+                const content = (
+                  <>
+                    <span className="project-number">{block.number} / {block.meta}</span>
+                    <span className="project-title">{block.title}</span>
+                    <span className="project-description">
+                      {profileId === "personal"
+                        ? index === 0 ? "Um cantinho feito à mão: ideias, código e brincadeira." : "Um futuro espaço para rascunhos, referências e experimentos."
+                        : index === 0 ? "Um tutorial reverso sobre más práticas de programação." : "Uma experiência interativa construída com carinho."}
+                    </span>
+                    {!isStaticProject && <span className="project-arrow" aria-hidden="true">↗</span>}
+                  </>
+                );
+                const external = block.url?.startsWith("http");
+                return block.url ? (
+                  <a
+                    className={`project-card project-card--${index % 4}`}
+                    href={block.url}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noreferrer" : undefined}
+                    key={block.number}
+                  >
+                    {content}
+                  </a>
+                ) : isStaticProject ? (
+                  <article
+                    className={`project-card project-card--${index % 4} project-card--static`}
+                    key={block.number}
+                  >
+                    {content}
+                  </article>
+                ) : (
+                  <button
+                    className={`project-card project-card--${index % 4}`}
+                    type="button"
+                    key={block.number}
+                    onClick={() => setModalItem(projectsItem ?? null)}
+                  >
+                    {content}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="work-footnote">
+              {profileId === "personal"
+                ? "pequenas ideias, grandes mundos."
+                : "mais projetos e detalhes disponíveis no currículo."}
+            </p>
           </div>
-          <div className="project-grid">
-            {projects.map((block, index) => {
-              if (block.type !== "project") return null;
-              const content = (
-                <>
-                  <span className="project-number">{block.number} / {block.meta}</span>
-                  <span className="project-title">{block.title}</span>
-                  <span className="project-description">
-                    {profileId === "personal"
-                      ? index === 0 ? "Um cantinho feito à mão: ideias, código e brincadeira." : "Um futuro espaço para rascunhos, referências e experimentos."
-                      : index === 0 ? "Um tutorial reverso sobre más práticas de programação." : "Uma experiência interativa construída com carinho."}
-                  </span>
-                  <span className="project-arrow" aria-hidden="true">↗</span>
-                </>
-              );
-              const external = block.url?.startsWith("http");
-              return block.url ? (
-                <a
-                  className={`project-card project-card--${index % 4}`}
-                  href={block.url}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noreferrer" : undefined}
-                  key={block.number}
-                >
-                  {content}
-                </a>
-              ) : (
-                <button
-                  className={`project-card project-card--${index % 4}`}
-                  type="button"
-                  key={block.number}
-                  onClick={() => setModalItem(projectsItem ?? null)}
-                >
-                  {content}
-                </button>
-              );
-            })}
-          </div>
-          <p className="work-footnote">
-            {profileId === "personal"
-              ? "pequenas ideias, grandes mundos."
-              : "mais projetos e detalhes disponíveis no currículo."}
-          </p>
         </section>
 
         <section className="journey-section" id="trajetoria" aria-labelledby="journey-title">
@@ -395,16 +395,17 @@ export function App(): ReactNode {
               </div>
             ) : (
               <div className="experience-list">
-                {resumeData.experience.map((experience) => (
-                  <article className="experience-item" key={`${experience.company}-${experience.role}`}>
-                    <span className="experience-date">{formatPeriod(experience.period)}</span>
-                    <div>
-                      <h3>{experience.role}</h3>
-                      <p>{experience.company}</p>
-                    </div>
-                    <span className="experience-arrow" aria-hidden="true">↗</span>
-                  </article>
-                ))}
+                <ol className="experience-timeline" aria-label="Linha do tempo profissional">
+                  {resumeData.experience.map((experience) => (
+                    <li className="experience-item" key={`${experience.company}-${experience.role}`}>
+                      <span className="experience-date">{formatPeriod(experience.period)}</span>
+                      <div>
+                        <h3>{experience.role}</h3>
+                        <p>{experience.company}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
                 <div className="education-note">
                   <span>formação</span>
                   <p>{resumeData.education.course} <small>— {resumeData.education.institution}</small></p>
@@ -420,9 +421,24 @@ export function App(): ReactNode {
           </div>
         </section>
 
+        {profileId === "corporate" && (
+          <section className="resume-cta-section" id="curriculo" aria-labelledby="resume-cta-title">
+            <div className="section-wrap resume-cta-wrap">
+              <div className="resume-cta-copy">
+                <p className="eyebrow">04 / currículo</p>
+                <h2 id="resume-cta-title">Minha trajetória profissional, em detalhes.</h2>
+                <p>Experiências, projetos, habilidades e formação reunidos em um só lugar.</p>
+              </div>
+              <button className="button button-primary resume-cta-button" type="button" onClick={handleResumeClick}>
+                Baixar currículo em PDF<span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </section>
+        )}
+
         <section className="contact-section" id="contato" aria-labelledby="contact-title">
           <div className="section-wrap contact-wrap">
-            <p className="eyebrow">04 / vamos conversar?</p>
+            <p className="eyebrow">{profileId === "personal" ? "04 / vamos conversar?" : "05 / vamos conversar?"}</p>
             <h2 id="contact-title">
               {profileId === "personal"
                 ? <>Tem uma boa<br />recomendação?</>
@@ -437,7 +453,6 @@ export function App(): ReactNode {
             <nav className="social-links" aria-label="Redes sociais">
               <a href={resumeData.contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
               <a href={resumeData.contact.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-              <button type="button" onClick={handleResumeClick}>Currículo ↗</button>
               {profileId === "personal" && (
                 <a href="https://www.instagram.com/sabrina.poderis" target="_blank" rel="noreferrer">Instagram ↗</a>
               )}
