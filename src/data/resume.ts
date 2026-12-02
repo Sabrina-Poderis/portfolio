@@ -38,6 +38,7 @@ export function formatPeriod(period: DatePeriod, today = new Date()): string {
 export const resumeData: ResumeData = {
   name: "Sabrina Poderis",
   role: "Desenvolvedora Full Stack",
+  address: "Santo André - SP",
   contact: {
     github: "https://github.com/Sabrina-Poderis",
     email: "sabrina.poderis@gmail.com",

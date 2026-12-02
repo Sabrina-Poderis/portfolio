@@ -18,6 +18,7 @@ export interface ResumeExperience {
 export interface ResumeData {
   name: string;
   role: string;
+  address: string;
   contact: {
     github: string;
     email: string;

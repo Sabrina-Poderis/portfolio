@@ -244,7 +244,7 @@ export function App(): ReactNode {
             <p className="hero-description">
               {profileId === "personal"
                 ? "Entre jogos, arte e pequenas obsessões, coleciono referências e transformo curiosidade em criação."
-                : "Desenvolvo soluções full stack — do frontend ao backend — com processos organizados e documentação clara para facilitar a colaboração e a evolução dos produtos."}
+                : `${resumeData.summary[0]} ${resumeData.summary[2]}`}
             </p>
             <a className="button button-primary" href="#trabalho">
               {profileId === "personal" ? "Explore meu universo" : "Explore meu trabalho"}
@@ -261,8 +261,8 @@ export function App(): ReactNode {
                 className="art-photo"
                 src={`${import.meta.env.BASE_URL}assets/${profileId === "personal" ? "sabrina-personal.png" : "sabrina-professional.png"}`}
                 alt={profileId === "personal"
-                  ? "Selfie de Sabrina usando óculos escuros refletivos."
-                  : "Sabrina trabalhando no computador em frente a plantas."}
+                  ? "Selfie de Sabrina, mulher parda de cabelos loiros e cacheados, sorrindo para a câmera em frente a uma parede de tijolos."
+                  : "Sabrina, mulher parda de cabelos loiros e cacheados, trabalhando no computador em frente a plantas."}
               />
               <div className="art-note">
                 <span>{profileId === "personal" ? "um mundo inteiro" : "curiosidade em movimento"}</span>
