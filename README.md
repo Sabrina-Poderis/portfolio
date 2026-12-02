@@ -1,12 +1,11 @@
-# meu portfólio interativo
+# Meu portfólio interativo
 
-Portfólio pessoal em formato de parque jurássico em pixel art. Explore o mapa e interaja com as baias para conhecer projetos, currículo e outras informações.
+Portfólio pessoal
 
 ## Tecnologias
 
 - React
 - TypeScript
-- Phaser
 - Vite
 
 ## Como executar

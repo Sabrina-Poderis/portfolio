@@ -1,63 +1,44 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Phaser from "phaser";
 import {
   portfolioProfiles,
   recommendations,
   type ContentBlock,
   type PortfolioItem,
-  type PortfolioProfile,
   type ProfileId,
 } from "./data/portfolio";
-import { PortfolioScene } from "./game/scenes/PortfolioScene";
-import { resumeData } from "./data/resume";
+import { formatPeriod, resumeData } from "./data/resume";
 import { ResumePage } from "./resume/ResumePage";
 import { openResumePdf } from "./resume/createResumePdf";
 
-type ModalItem = PortfolioItem | null;
-
-const touchDirections = {
-  up: { x: 0, y: -1 },
-  left: { x: -1, y: 0 },
-  down: { x: 0, y: 1 },
-  right: { x: 1, y: 0 },
-} as const;
-
-function dispatchTouchEvent(name: string, detail?: unknown): void {
-  window.dispatchEvent(new CustomEvent(name, { detail }));
-}
-
 function renderBlock(block: ContentBlock, onResumeClick: () => void): ReactNode {
   if (block.type === "paragraph") return <p key={block.text}>{block.text}</p>;
+
   if (block.type === "project") {
-    const projectContent = (
+    const external = block.url?.startsWith("http");
+    const content = (
       <>
         <span>{block.number}</span>
         <strong>{block.title}</strong>
         <small>{block.meta}</small>
+        <b aria-hidden="true">↗</b>
       </>
     );
-    const isExternal = block.url?.startsWith("http");
 
-    if (block.url) {
-      return (
-        <a
-          className="modal-action project-link"
-          href={block.url}
-          target={isExternal ? "_blank" : undefined}
-          rel={isExternal ? "noreferrer" : undefined}
-          key={block.number}
-        >
-          {projectContent}
-        </a>
-      );
-    }
-
-    return (
-      <div className="project-link" key={block.number}>
-        {projectContent}
-      </div>
+    return block.url ? (
+      <a
+        className="modal-project"
+        href={block.url}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noreferrer" : undefined}
+        key={block.number}
+      >
+        {content}
+      </a>
+    ) : (
+      <div className="modal-project" key={block.number}>{content}</div>
     );
   }
+
   const isResumeLink = block.url === "/curriculo.pdf";
   return (
     <a
@@ -71,60 +52,8 @@ function renderBlock(block: ContentBlock, onResumeClick: () => void): ReactNode 
       } : undefined}
       key={block.url}
     >
-      {block.label} <span>↗</span>
+      {block.label}<span aria-hidden="true">↗</span>
     </a>
-  );
-}
-
-function ProfileSelection({
-  onSelect,
-}: {
-  onSelect: (profileId: ProfileId) => void;
-}): ReactNode {
-  return (
-    <main className="profile-select" aria-labelledby="profile-title">
-      <div className="selection-intro">
-        <p className="eyebrow">selecione sua classe</p>
-        <h1 id="profile-title">
-          Eaí!
-          <br />
-          <em>bem vindo(a)</em>
-        </h1>
-        <p>
-          Escolha uma "classe" pra gente começar
-        </p>
-      </div>
-      <div className="profile-options">
-        <button
-          className="profile-card profile-card--corporate"
-          type="button"
-          onClick={() => onSelect("corporate")}
-        >
-          <span className="profile-symbol">✦</span>
-          <span className="profile-label">versão profissional</span>
-          <strong>Poderis, Sabrina</strong>
-          <span className="profile-class">desenvolvedora fullstack</span>
-          <small>projetos · currículo · contato</small>
-          <span className="profile-cta">
-            entrar na sala <b>↗</b>
-          </span>
-        </button>
-        <button
-          className="profile-card profile-card--personal"
-          type="button"
-          onClick={() => onSelect("personal")}
-        >
-          <span className="profile-symbol">☼</span>
-          <span className="profile-label">versão pessoal</span>
-          <strong>Sasá</strong>
-          <span className="profile-class">criativa errante</span>
-          <small>interesses · criações · redes</small>
-          <span className="profile-cta">
-            entrar na sala <b>↗</b>
-          </span>
-        </button>
-      </div>
-    </main>
   );
 }
 
@@ -133,35 +62,22 @@ function PortfolioModal({
   onClose,
   onResumeClick,
 }: {
-  item: ModalItem;
+  item: PortfolioItem | null;
   onClose: () => void;
   onResumeClick: () => void;
 }): ReactNode {
   return (
-    <div
-      className={`modal${item ? " is-open" : ""}`}
-      aria-hidden={item ? "false" : "true"}
-    >
-      <div className="modal-backdrop" onClick={onClose} />
-      <section
-        className="modal-card"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-      >
-        <button
-          className="modal-close"
-          type="button"
-          onClick={onClose}
-          aria-label="Fechar"
-        >
-          ×
-        </button>
+    <div className={`modal${item ? " is-open" : ""}`} aria-hidden={!item}>
+      <button className="modal-backdrop" type="button" onClick={onClose} aria-label="Fechar janela" />
+      <section className="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button className="modal-close" type="button" onClick={onClose} aria-label="Fechar">×</button>
         {item && (
           <>
-            <p className="modal-kicker">{item.kicker}</p>
+            <p className="eyebrow">{item.kicker}</p>
             <h2 id="modal-title">{item.title}</h2>
-            <div className="modal-body">{item.blocks.map((block) => renderBlock(block, onResumeClick))}</div>
+            <div className="modal-body">
+              {item.blocks.map((block) => renderBlock(block, onResumeClick))}
+            </div>
           </>
         )}
       </section>
@@ -178,20 +94,26 @@ function RecommendationsModal({
   onChange: (nextIndex: number) => void;
   onClose: () => void;
 }): ReactNode {
-  const recommendation = recommendations[index];
   return (
     <div className="modal is-open" aria-hidden="false">
-      <div className="modal-backdrop" onClick={onClose} />
+      <button className="modal-backdrop" type="button" onClick={onClose} aria-label="Fechar janela" />
       <section className="modal-card recommendations-modal" role="dialog" aria-modal="true" aria-labelledby="recommendations-title">
         <button className="modal-close" type="button" onClick={onClose} aria-label="Fechar">×</button>
-        <p className="modal-kicker">cartas / recomendações</p>
+        <p className="eyebrow">cartas / recomendações</p>
         <h2 id="recommendations-title">Quem já trabalhou comigo</h2>
         <div className="recommendation-deck" aria-live="polite">
           {recommendations.map((card, cardIndex) => {
             const offset = (cardIndex - index + recommendations.length) % recommendations.length;
             return (
-              <article className={`recommendation-card recommendation-card--${offset}`} key={card.name} aria-hidden={offset !== 0}>
-                <img src={`${import.meta.env.BASE_URL}assets/recommendations/${card.image.src}`} alt={card.image.alt} />
+              <article
+                className={`recommendation-card recommendation-card--${offset}`}
+                key={card.name}
+                aria-hidden={offset !== 0}
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}assets/recommendations/${card.image.src}`}
+                  alt={card.image.alt}
+                />
                 <div className="recommendation-card__content">
                   <p className="recommendation-card__role">{card.role}</p>
                   <h3>{card.name}</h3>
@@ -202,9 +124,21 @@ function RecommendationsModal({
           })}
         </div>
         <div className="recommendations-controls">
-          <button type="button" onClick={() => onChange((index - 1 + recommendations.length) % recommendations.length)} aria-label="Recomendação anterior">←</button>
+          <button
+            type="button"
+            onClick={() => onChange((index - 1 + recommendations.length) % recommendations.length)}
+            aria-label="Recomendação anterior"
+          >
+            ←
+          </button>
           <span>{String(index + 1).padStart(2, "0")} / {String(recommendations.length).padStart(2, "0")}</span>
-          <button type="button" onClick={() => onChange((index + 1) % recommendations.length)} aria-label="Próxima recomendação">→</button>
+          <button
+            type="button"
+            onClick={() => onChange((index + 1) % recommendations.length)}
+            aria-label="Próxima recomendação"
+          >
+            →
+          </button>
         </div>
       </section>
     </div>
@@ -212,13 +146,23 @@ function RecommendationsModal({
 }
 
 export function App(): ReactNode {
-  const [activeProfile, setActiveProfile] = useState<PortfolioProfile | null>(
-    null,
-  );
-  const [modalItem, setModalItem] = useState<ModalItem>(null);
+  const [profileId, setProfileId] = useState<ProfileId>("corporate");
+  const [modalItem, setModalItem] = useState<PortfolioItem | null>(null);
   const [recommendationIndex, setRecommendationIndex] = useState<number | null>(null);
-  const gameRef = useRef<Phaser.Game | null>(null);
   const resumeRef = useRef<HTMLElement | null>(null);
+  const profile = portfolioProfiles[profileId];
+  const projectsItem = profile.items.find((item) => item.id === "projects");
+  const projects = projectsItem?.blocks.filter((block) => block.type === "project") ?? [];
+  const aboutItem = profile.items.find((item) => item.id === "about");
+  const aboutParagraph = aboutItem?.blocks.find(
+    (block): block is Extract<ContentBlock, { type: "paragraph" }> => block.type === "paragraph",
+  );
+  const currentRole = resumeData.experience[0];
+  const skills = [...new Set(
+    resumeData.experience.slice(0, 2).flatMap((experience) =>
+      Object.values(experience.skills).flat(),
+    ),
+  )];
 
   const handleResumeClick = (): void => {
     if (resumeRef.current) void openResumePdf(resumeRef.current);
@@ -228,99 +172,284 @@ export function App(): ReactNode {
     window.openPortfolioModal = (itemId: string) =>
       itemId === "recommendations"
         ? setRecommendationIndex(0)
-        : setModalItem(activeProfile?.items.find((item) => item.id === itemId) ?? null);
+        : setModalItem(profile.items.find((item) => item.id === itemId) ?? null);
     return () => {
       window.openPortfolioModal = undefined;
     };
-  }, [activeProfile]);
-
-  useEffect(() => {
-    if (!activeProfile) return;
-    window.selectedPortfolioProfile = activeProfile;
-    gameRef.current = new Phaser.Game({
-      type: Phaser.AUTO,
-      parent: "game-container",
-      width: 960,
-      height: 640,
-      backgroundColor: "#4b3f72",
-      render: { pixelArt: true, antialias: false },
-      physics: {
-        default: "arcade",
-        arcade: { gravity: { x: 0, y: 0 }, debug: false },
-      },
-      scale: {
-        mode: Phaser.Scale.FIT,
-        autoCenter: Phaser.Scale.CENTER_BOTH,
-        width: 960,
-        height: 640,
-      },
-      scene: [PortfolioScene],
-    });
-    return () => {
-      gameRef.current?.destroy(true);
-      gameRef.current = null;
-      window.selectedPortfolioProfile = undefined;
-    };
-  }, [activeProfile]);
-
-  const resetProfile = (): void => {
-    setModalItem(null);
-    setRecommendationIndex(null);
-    setActiveProfile(null);
-  };
+  }, [profile]);
 
   return (
-    <>
+    <div className={`portfolio-page portfolio-page--${profileId}`} id="top">
       <header className="site-header">
-        <div className="brand">
-          <span className="brand-mark">✦</span>
-          <span>{activeProfile?.brandName ?? "portfolio.exe"}</span>
+        <a className="brand" href="#top" aria-label="Sabrina Poderis, início">
+          <span className="brand-mark" aria-hidden="true">✳</span>
+          <span>sabrina poderis<span className="brand-period">.</span></span>
+        </a>
+        <nav className="main-nav" aria-label="Navegação principal">
+          <a href="#sobre">sobre</a>
+          <a href="#trabalho">{profileId === "personal" ? "criações" : "trabalho"}</a>
+          <a href="#trajetoria">{profileId === "personal" ? "universo" : "trajetória"}</a>
+          <a href="#contato">contato</a>
+        </nav>
+        <div className="profile-switch" role="group" aria-label="Escolher versão do portfólio">
+          <button
+            type="button"
+            className={profileId === "corporate" ? "is-active" : ""}
+            aria-pressed={profileId === "corporate"}
+            onClick={() => setProfileId("corporate")}
+          >
+            profissional
+          </button>
+          <button
+            type="button"
+            className={profileId === "personal" ? "is-active" : ""}
+            aria-pressed={profileId === "personal"}
+            onClick={() => setProfileId("personal")}
+          >
+            pessoal
+          </button>
         </div>
-        <button className="status" type="button" onClick={resetProfile}>
-          <span className="status-dot" /> escolha sua classe
-        </button>
       </header>
-      {activeProfile ? (
-        <main className="game-shell">
-          <div className="intro-copy">
-            <p className="eyebrow">um portfólio explorável</p>
-            <h1>
-              Chega aí
-              <br />
-              <em>no parque jurássico!</em>
+
+      <main>
+        <section className="hero section-wrap" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <p className="eyebrow">{profileId === "personal" ? "pessoa, observadora & colecionadora de ideias" : "desenvolvedora full stack · curiosa por natureza"}</p>
+            <h1 id="hero-title">
+              Sabrina Poderis<span className="hero-period">.</span>
+              <span className="hero-subtitle">
+                {profileId === "personal"
+                  ? <>Fora do briefing.<br />Dentro do mundo.</>
+                  : <>Ideias com intenção.<br />Código com cuidado.</>}
+              </span>
             </h1>
-            <p className="intro-text">
-                Explore as baias e conheça cada dino!
+            <p className="hero-description">
+              {profileId === "personal"
+                ? "Entre jogos, arte e pequenas obsessões, coleciono referências e transformo curiosidade em criação."
+                : "Crio experiências digitais acessíveis e escaláveis, conectando boas ideias a soluções que fazem sentido."}
+            </p>
+            <a className="button button-primary" href="#trabalho">
+              {profileId === "personal" ? "Explore meu universo" : "Explore meu trabalho"}
+              <span aria-hidden="true">↓</span>
+            </a>
+            <p className="hero-meta">
+              <span>baseada em São Paulo, BR</span>
+              <span>disponível para boas conversas</span>
             </p>
           </div>
-          <div id="game-container" aria-label="Parque jurássico interativo" />
-          <div className="touch-controls" aria-label="Controles da sala">
-            <div className="touch-pad">
-              <button type="button" aria-label="Mover para cima" onPointerDown={() => dispatchTouchEvent("portfolio-touch-move", touchDirections.up)} onPointerUp={() => dispatchTouchEvent("portfolio-touch-stop")} onPointerLeave={() => dispatchTouchEvent("portfolio-touch-stop")}>▲</button>
-              <div>
-                <button type="button" aria-label="Mover para esquerda" onPointerDown={() => dispatchTouchEvent("portfolio-touch-move", touchDirections.left)} onPointerUp={() => dispatchTouchEvent("portfolio-touch-stop")} onPointerLeave={() => dispatchTouchEvent("portfolio-touch-stop")}>◀</button>
-                <button type="button" aria-label="Mover para baixo" onPointerDown={() => dispatchTouchEvent("portfolio-touch-move", touchDirections.down)} onPointerUp={() => dispatchTouchEvent("portfolio-touch-stop")} onPointerLeave={() => dispatchTouchEvent("portfolio-touch-stop")}>▼</button>
-                <button type="button" aria-label="Mover para direita" onPointerDown={() => dispatchTouchEvent("portfolio-touch-move", touchDirections.right)} onPointerUp={() => dispatchTouchEvent("portfolio-touch-stop")} onPointerLeave={() => dispatchTouchEvent("portfolio-touch-stop")}>▶</button>
+          <div className="hero-art">
+            <div className="art-orbit art-orbit--one" />
+            <div className="art-orbit art-orbit--two" />
+            <div className="art-sun" aria-hidden="true">✳</div>
+            <img
+              className="art-photo"
+              src={`${import.meta.env.BASE_URL}assets/${profileId === "personal" ? "sabrina-personal.png" : "sabrina-professional.png"}`}
+              alt={profileId === "personal"
+                ? "Selfie de Sabrina usando óculos escuros refletivos."
+                : "Sabrina trabalhando no computador em frente a plantas."}
+            />
+            <div className="art-note">
+              <span>{profileId === "personal" ? "um mundo inteiro" : "curiosidade em movimento"}</span>
+              <strong>{profileId === "personal" ? "cabe em cada detalhe." : "começa com uma boa pergunta."}</strong>
+              <small>{profileId === "personal" ? "jogos · arte · ideias" : "produto · tecnologia · pessoas"}</small>
+            </div>
+            <span className="art-stamp">feito com<br />intenção</span>
+          </div>
+          <div className="hero-index" aria-hidden="true">
+            <span>01 — um pouco sobre mim</span>
+            <span>deslize para descobrir ↓</span>
+          </div>
+        </section>
+
+        <div className="ticker" aria-label={profileId === "personal" ? "Jogar, observar, sentir, descobrir" : "Pensar, criar, conectar, repetir"}>
+          <div className="ticker-track" aria-hidden="true">
+            {Array.from({ length: 4 }, (_, index) => (
+              <span key={index}>
+                {profileId === "personal"
+                  ? "jogar / observar / sentir / descobrir / "
+                  : "pensar / criar / conectar / repetir / "}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <section className="about-section section-wrap" id="sobre" aria-labelledby="about-title">
+          <div className="section-heading">
+            <p className="eyebrow">01 / {profileId === "personal" ? "meu ponto de vista" : "sobre mim"}</p>
+            <span className="section-side-note">
+              {profileId === "personal" ? "curiosidade não bate ponto." : "estratégia sem curiosidade não existe."}
+            </span>
+          </div>
+          <div className="about-grid">
+            <h2 id="about-title">
+              {profileId === "personal"
+                ? <>O mesmo mundo.<br />Um outro ponto de vista.</>
+                : <>Prazer, Sabrina.<br />Design e código para conectar pontos.</>}
+            </h2>
+            <div className="about-copy">
+              {profileId === "personal" ? (
+                <p>{aboutParagraph?.text ?? profile.description}</p>
+              ) : (
+                <>
+                  <p>{resumeData.summary[0]} {resumeData.summary[1]}</p>
+                  <p>{resumeData.summary[2]}</p>
+                </>
+              )}
+              <div className="skill-list" aria-label="Tecnologias e ferramentas">
+                {(profileId === "personal" ? ["Jogos", "Arte pixelada", "Paleoarte", "Narrativas"] : skills.slice(0, 10)).map((skill) => (
+                  <span key={skill}>{skill}</span>
+                ))}
               </div>
             </div>
-            <button className="touch-action" type="button" aria-label="Interagir" onClick={() => dispatchTouchEvent("portfolio-touch-interact")}>E</button>
           </div>
-          <div className="controls-hint">
-            <span>W A S D</span> mover <span className="key-enter">E</span>{" "}
-            interagir
+          {profileId === "corporate" && (
+            <button className="text-link" type="button" onClick={() => setRecommendationIndex(0)}>
+              Ler recomendações de quem trabalhou comigo <span aria-hidden="true">↗</span>
+            </button>
+          )}
+        </section>
+
+        <section className="work-section section-wrap" id="trabalho" aria-labelledby="work-title">
+          <div className="section-heading">
+            <p className="eyebrow">02 / {profileId === "personal" ? "meu universo" : "projetos selecionados"}</p>
+            <span className="section-side-note">{profileId === "personal" ? "em constante atualização" : "ideias que viraram experiências"}</span>
           </div>
-        </main>
-      ) : (
-        <ProfileSelection
-          onSelect={(profileId) =>
-            setActiveProfile(portfolioProfiles[profileId])
-          }
-        />
-      )}
-      <footer className="site-footer">
-        <span>São Paulo, BR</span>
-        <span>v. 01 / {activeProfile?.className ?? "escolha inicial"}</span>
-      </footer>
+          <div className="work-heading">
+            <div>
+              <h2 id="work-title">{profileId === "personal" ? "Tudo que me atravessa." : "Menos óbvio. Mais impacto."}</h2>
+              <p>{profileId === "personal" ? "Um inventário afetivo, aberto a novas descobertas." : "Projetos e experimentos feitos com curiosidade e propósito."}</p>
+            </div>
+            <span className="project-count">{String(projects.length).padStart(2, "0")} / projetos</span>
+          </div>
+          <div className="project-grid">
+            {projects.map((block, index) => {
+              if (block.type !== "project") return null;
+              const content = (
+                <>
+                  <span className="project-number">{block.number} / {block.meta}</span>
+                  <span className="project-title">{block.title}</span>
+                  <span className="project-description">
+                    {profileId === "personal"
+                      ? index === 0 ? "Um cantinho feito à mão: ideias, código e brincadeira." : "Um futuro espaço para rascunhos, referências e experimentos."
+                      : index === 0 ? "Um tutorial reverso sobre más práticas de programação." : "Uma experiência interativa construída com carinho."}
+                  </span>
+                  <span className="project-arrow" aria-hidden="true">↗</span>
+                </>
+              );
+              const external = block.url?.startsWith("http");
+              return block.url ? (
+                <a
+                  className={`project-card project-card--${index % 4}`}
+                  href={block.url}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noreferrer" : undefined}
+                  key={block.number}
+                >
+                  {content}
+                </a>
+              ) : (
+                <button
+                  className={`project-card project-card--${index % 4}`}
+                  type="button"
+                  key={block.number}
+                  onClick={() => setModalItem(projectsItem ?? null)}
+                >
+                  {content}
+                </button>
+              );
+            })}
+          </div>
+          <p className="work-footnote">
+            {profileId === "personal"
+              ? "pequenas ideias, grandes mundos."
+              : "mais projetos e detalhes disponíveis no currículo."}
+          </p>
+        </section>
+
+        <section className="journey-section" id="trajetoria" aria-labelledby="journey-title">
+          <div className="section-wrap">
+            <div className="section-heading">
+              <p className="eyebrow">{profileId === "personal" ? "03 / coisas que me movem" : "03 / experiência & repertório"}</p>
+              <span className="section-side-note">{profileId === "personal" ? "um pouco de tudo, sem pressa." : "construindo para pessoas."}</span>
+            </div>
+            <h2 id="journey-title">{profileId === "personal" ? "Pequenas obsessões." : "O que construí até aqui."}</h2>
+            {profileId === "personal" ? (
+              <div className="interest-grid">
+                <article className="interest-card interest-card--list">
+                  <p className="eyebrow">lista sem fim</p>
+                  <h3>Assuntos que sempre me encontram</h3>
+                  <ul>
+                    <li>Jogos e mundos imaginários</li>
+                    <li>Paleoarte e criaturas antigas</li>
+                    <li>Arte pixelada e narrativas</li>
+                  </ul>
+                </article>
+                <article className="interest-card interest-card--number">
+                  <span>∞</span>
+                  <p>curiosidades para explorar</p>
+                </article>
+                <article className="interest-card interest-card--quote">
+                  <p className="eyebrow">nota para mim</p>
+                  <p>Nem tudo precisa virar projeto.<br />Às vezes, é só pra sentir.</p>
+                </article>
+              </div>
+            ) : (
+              <div className="experience-list">
+                {resumeData.experience.map((experience) => (
+                  <article className="experience-item" key={`${experience.company}-${experience.role}`}>
+                    <span className="experience-date">{formatPeriod(experience.period)}</span>
+                    <div>
+                      <h3>{experience.role}</h3>
+                      <p>{experience.company}</p>
+                    </div>
+                    <span className="experience-arrow" aria-hidden="true">↗</span>
+                  </article>
+                ))}
+                <div className="education-note">
+                  <span>formação</span>
+                  <p>{resumeData.education.course} <small>— {resumeData.education.institution}</small></p>
+                </div>
+              </div>
+            )}
+            {profileId === "corporate" && (
+              <blockquote className="closing-quote">
+                “{currentRole.summary}”
+                <cite>{currentRole.company} · {currentRole.role}</cite>
+              </blockquote>
+            )}
+          </div>
+        </section>
+
+        <section className="contact-section" id="contato" aria-labelledby="contact-title">
+          <div className="section-wrap contact-wrap">
+            <p className="eyebrow">04 / vamos conversar?</p>
+            <h2 id="contact-title">
+              {profileId === "personal"
+                ? <>Tem uma boa<br />recomendação?</>
+                : <>Boas ideias começam<br />com um “olá”.</>}
+            </h2>
+            <div className="contact-main">
+              <a className="contact-email" href={`mailto:${resumeData.contact.email}`}>
+                {resumeData.contact.email}<span aria-hidden="true">↗</span>
+              </a>
+              <p>{profileId === "personal" ? "aceito músicas, livros e boas histórias." : "disponível para novas conversas."}</p>
+            </div>
+            <nav className="social-links" aria-label="Redes sociais">
+              <a href={resumeData.contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a href={resumeData.contact.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+              <button type="button" onClick={handleResumeClick}>Currículo ↗</button>
+              {profileId === "personal" && (
+                <a href="https://www.instagram.com/sabrina.poderis" target="_blank" rel="noreferrer">Instagram ↗</a>
+              )}
+            </nav>
+            <footer className="site-footer">
+              <span>© {new Date().getFullYear()} Sabrina Poderis · feito com intenção</span>
+              <a href="#top">de volta ao início ↑</a>
+            </footer>
+          </div>
+        </section>
+      </main>
+
       <div className="resume-render-source" aria-hidden="true">
         <ResumePage data={resumeData} pageRef={(element) => { resumeRef.current = element; }} />
       </div>
@@ -332,6 +461,6 @@ export function App(): ReactNode {
           onClose={() => setRecommendationIndex(null)}
         />
       )}
-    </>
+    </div>
   );
 }
