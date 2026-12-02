@@ -13,6 +13,13 @@
   --aqua: #119da4;
   --blue: #19647e;
   --purple: #4b3f72;
+  --text: var(--ink);
+  --text-rgb: 31 32 65;
+  --text-muted: rgb(31 32 65 / 82%);
+  --text-subtle: rgb(31 32 65 / 70%);
+  --surface-text: var(--paper);
+  --surface-rgb: 255 248 231;
+  --night: var(--ink);
   --accent: var(--yellow);
   --accent-ink: var(--ink);
   --mono: "DM Mono", monospace;
@@ -62,14 +69,35 @@ a:focus-visible {
   --accent-ink: var(--ink);
   min-height: 100vh;
   overflow: hidden;
-  color: var(--ink);
+  color: var(--text);
   background: var(--paper);
-  transition: background-color 250ms ease;
+  transition: color 250ms ease, background-color 250ms ease;
 }
 
 .portfolio-page--personal {
   --accent: var(--aqua);
   --accent-ink: var(--paper);
+}
+
+.portfolio-page--dark {
+  color-scheme: dark;
+  --paper: #171923;
+  --paper-deep: #222635;
+  --yellow: #ffd166;
+  --aqua: #55c6c8;
+  --blue: #26384d;
+  --purple: #9283bf;
+  --text: #f7f1df;
+  --text-rgb: 247 241 223;
+  --text-muted: rgb(247 241 223 / 82%);
+  --text-subtle: rgb(247 241 223 / 70%);
+  --surface-text: #f7f1df;
+  --surface-rgb: 247 241 223;
+  --night: #10131d;
+}
+
+.portfolio-page--dark.portfolio-page--personal {
+  --accent-ink: var(--ink);
 }
 
 .section-wrap {
@@ -85,7 +113,7 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  border-bottom: 1px solid rgb(31 32 65 / 24%);
+  border-bottom: 1px solid rgb(var(--text-rgb) / 24%);
 }
 
 .brand {
@@ -134,20 +162,42 @@ a:focus-visible {
   display: inline-flex;
   flex: 0 0 auto;
   padding: 4px;
-  border: 1px solid rgb(31 32 65 / 28%);
+  border: 1px solid rgb(var(--text-rgb) / 28%);
   border-radius: 999px;
 }
 
 .profile-switch button {
   padding: 8px 11px;
   border-radius: 999px;
-  color: var(--ink);
+  color: var(--text);
   background: transparent;
   cursor: pointer;
   font-family: var(--mono);
   font-size: 10px;
   text-transform: uppercase;
   transition: color 180ms ease, background-color 180ms ease;
+}
+
+.theme-toggle {
+  min-height: 36px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgb(var(--text-rgb) / 28%);
+  border-radius: 999px;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .profile-switch button.is-active {
@@ -201,7 +251,7 @@ a:focus-visible {
 .hero-description {
   max-width: 450px;
   margin: 23px 0 24px;
-  color: rgb(31 32 65 / 82%);
+  color: var(--text-muted);
   font-size: 15px;
   line-height: 1.65;
 }
@@ -236,7 +286,7 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
-  color: rgb(31 32 65 / 70%);
+  color: var(--text-subtle);
   font-family: var(--mono);
   font-size: 9px;
   text-transform: uppercase;
@@ -256,7 +306,7 @@ a:focus-visible {
 
 .portrait-card {
   overflow: hidden;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--text);
   border-radius: 22px;
   background: var(--paper);
   box-shadow: 8px 10px 0 rgb(31 32 65 / 18%);
@@ -288,7 +338,7 @@ a:focus-visible {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: var(--paper);
+  color: var(--surface-text);
   background: var(--purple);
   box-shadow: 0 5px 0 rgb(31 32 65 / 17%);
   font-size: 40px;
@@ -298,8 +348,8 @@ a:focus-visible {
   padding: 16px 20px 14px;
   display: grid;
   gap: 4px;
-  border-top: 2px solid var(--ink);
-  color: var(--ink);
+  border-top: 2px solid var(--accent-ink);
+  color: var(--accent-ink);
   background: var(--accent);
 }
 
@@ -331,7 +381,7 @@ a:focus-visible {
   padding-top: 12px;
   display: flex;
   justify-content: space-between;
-  border-top: 1px solid rgb(31 32 65 / 35%);
+  border-top: 1px solid rgb(var(--text-rgb) / 35%);
   font-family: var(--mono);
   font-size: 9px;
   text-transform: uppercase;
@@ -339,7 +389,7 @@ a:focus-visible {
 
 .about-section {
   padding-block: 76px 86px;
-  color: var(--paper);
+  color: var(--surface-text);
   background: var(--blue);
 }
 
@@ -348,7 +398,7 @@ a:focus-visible {
 }
 
 .about-section .section-side-note {
-  color: rgb(255 248 231 / 70%);
+  color: rgb(var(--surface-rgb) / 70%);
 }
 
 .work-section {
@@ -365,7 +415,7 @@ a:focus-visible {
 
 .section-side-note,
 .project-count {
-  color: rgb(31 32 65 / 68%);
+  color: var(--text-subtle);
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: 0.05em;
@@ -396,7 +446,7 @@ a:focus-visible {
 
 .about-copy p {
   margin: 0 0 19px;
-  color: rgb(255 248 231 / 88%);
+  color: rgb(var(--surface-rgb) / 88%);
   font-size: 15px;
   line-height: 1.65;
 }
@@ -410,7 +460,7 @@ a:focus-visible {
 
 .skill-list span {
   padding: 7px 10px;
-  border: 1px solid rgb(255 248 231 / 35%);
+  border: 1px solid rgb(var(--surface-rgb) / 35%);
   border-radius: 999px;
   font-family: var(--mono);
   font-size: 9px;
@@ -422,7 +472,7 @@ a:focus-visible {
   display: inline-flex;
   gap: 13px;
   border-bottom: 1px solid currentColor;
-  color: var(--paper);
+  color: var(--surface-text);
   background: transparent;
   cursor: pointer;
   font-size: 13px;
@@ -442,7 +492,7 @@ a:focus-visible {
 
 .work-heading p {
   margin: 10px 0 0;
-  color: rgb(31 32 65 / 78%);
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -466,7 +516,7 @@ a:focus-visible {
   align-items: flex-start;
   overflow: hidden;
   border-radius: 17px;
-  color: var(--paper);
+  color: var(--surface-text);
   background: var(--blue);
   box-shadow: 4px 5px 0 rgb(31 32 65 / 18%);
   cursor: pointer;
@@ -494,13 +544,17 @@ a:focus-visible {
 }
 
 .project-card--2 {
-  color: var(--paper);
+  color: var(--surface-text);
   background: var(--purple);
 }
 
 .project-card--3 {
-  color: var(--paper);
+  color: var(--surface-text);
   background: var(--aqua);
+}
+
+.portfolio-page--dark .project-card--3 {
+  color: var(--ink);
 }
 
 .project-card::after {
@@ -555,12 +609,12 @@ a:focus-visible {
 
 .journey-section {
   padding-block: 70px 65px;
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--surface-text);
+  background: var(--night);
 }
 
 .journey-section .section-side-note {
-  color: rgb(255 248 231 / 70%);
+  color: rgb(var(--surface-rgb) / 70%);
 }
 
 .journey-section h2 {
@@ -568,7 +622,7 @@ a:focus-visible {
 }
 
 .experience-list {
-  border-top: 1px solid rgb(255 248 231 / 28%);
+  border-top: 1px solid rgb(var(--surface-rgb) / 28%);
 }
 
 .experience-timeline {
@@ -584,7 +638,7 @@ a:focus-visible {
   bottom: 24px;
   left: 7px;
   width: 2px;
-  background: rgb(255 248 231 / 28%);
+  background: rgb(var(--surface-rgb) / 28%);
   content: "";
 }
 
@@ -595,7 +649,7 @@ a:focus-visible {
   grid-template-columns: minmax(180px, 0.9fr) 1.4fr;
   align-items: center;
   gap: 24px;
-  border-bottom: 1px solid rgb(255 248 231 / 20%);
+  border-bottom: 1px solid rgb(var(--surface-rgb) / 20%);
 }
 
 .experience-item::before {
@@ -604,7 +658,7 @@ a:focus-visible {
   left: -29px;
   width: 14px;
   height: 14px;
-  border: 3px solid var(--ink);
+  border: 3px solid var(--night);
   border-radius: 50%;
   background: var(--accent);
   content: "";
@@ -612,7 +666,7 @@ a:focus-visible {
 }
 
 .experience-item:first-child::before {
-  box-shadow: 0 0 0 4px rgb(255 248 231 / 12%);
+  box-shadow: 0 0 0 4px rgb(var(--surface-rgb) / 12%);
 }
 
 .experience-date {
@@ -631,7 +685,7 @@ a:focus-visible {
 
 .experience-item p {
   margin: 5px 0 0;
-  color: rgb(255 248 231 / 72%);
+  color: rgb(var(--surface-rgb) / 72%);
   font-size: 12px;
 }
 
@@ -656,13 +710,13 @@ a:focus-visible {
 }
 
 .education-note small {
-  color: rgb(255 248 231 / 68%);
+  color: rgb(var(--surface-rgb) / 68%);
 }
 
 .closing-quote {
   margin: 28px 0 0;
   padding-top: 25px;
-  border-top: 1px solid rgb(255 248 231 / 20%);
+  border-top: 1px solid rgb(var(--surface-rgb) / 20%);
   font-family: var(--display);
   font-size: clamp(19px, 3vw, 26px);
   font-style: italic;
@@ -694,7 +748,7 @@ a:focus-visible {
 
 .interest-card--list {
   grid-row: span 2;
-  color: var(--ink);
+  color: var(--text);
   background: var(--paper);
 }
 
@@ -717,7 +771,7 @@ a:focus-visible {
 
 .interest-card li {
   padding: 12px 0;
-  border-top: 1px solid rgb(31 32 65 / 16%);
+  border-top: 1px solid rgb(var(--text-rgb) / 16%);
   font-family: var(--display);
   font-size: 17px;
 }
@@ -743,7 +797,7 @@ a:focus-visible {
 
 .interest-card--quote {
   grid-column: 2 / 4;
-  color: var(--paper);
+  color: var(--surface-text);
   background: var(--blue);
 }
 
@@ -760,7 +814,7 @@ a:focus-visible {
 
 .resume-cta-section {
   padding-block: 58px;
-  color: var(--paper);
+  color: var(--surface-text);
   background: var(--blue);
 }
 
@@ -791,7 +845,7 @@ a:focus-visible {
 .resume-cta-copy > p:last-child {
   max-width: 540px;
   margin: 17px 0 0;
-  color: rgb(255 248 231 / 82%);
+  color: rgb(var(--surface-rgb) / 82%);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -914,7 +968,7 @@ a:focus-visible {
   overflow: auto;
   border: 3px solid var(--purple);
   border-radius: 20px;
-  color: var(--ink);
+  color: var(--text);
   background: var(--paper);
   box-shadow: 10px 12px 0 var(--accent);
 }
@@ -936,7 +990,7 @@ a:focus-visible {
   top: 13px;
   right: 17px;
   padding: 4px;
-  color: var(--ink);
+  color: var(--text);
   background: transparent;
   cursor: pointer;
   font-size: 28px;
@@ -961,7 +1015,7 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  border-top: 1px solid rgb(31 32 65 / 24%);
+  border-top: 1px solid rgb(var(--text-rgb) / 24%);
 }
 
 .modal-action span,
@@ -991,6 +1045,10 @@ a:focus-visible {
   color: var(--blue);
 }
 
+.portfolio-page--dark .modal-project small {
+  color: var(--text-muted);
+}
+
 .recommendations-modal {
   width: min(700px, 100%);
 }
@@ -1014,7 +1072,7 @@ a:focus-visible {
   overflow: hidden;
   border: 2px solid var(--purple);
   border-radius: 15px;
-  color: var(--ink);
+  color: var(--text);
   background: var(--paper);
   box-shadow: 5px 6px 0 var(--yellow);
   transition: transform 300ms ease, opacity 300ms ease;
@@ -1100,6 +1158,14 @@ a:focus-visible {
 
 /* Resume source is rendered off-screen for PDF export. */
 .resume-render-source {
+  color-scheme: light;
+  --ink: #1f2041;
+  --paper: #fff8e7;
+  --paper-deep: #f5edda;
+  --yellow: #ffc857;
+  --aqua: #119da4;
+  --blue: #19647e;
+  --purple: #4b3f72;
   position: fixed;
   top: 0;
   left: -10000px;
@@ -1300,6 +1366,13 @@ a:focus-visible {
 
   .site-header {
     justify-content: space-between;
+    column-gap: 8px;
+  }
+
+  .theme-toggle {
+    gap: 5px;
+    padding-inline: 8px;
+    font-size: 9px;
   }
 
   .brand {

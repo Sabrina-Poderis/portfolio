@@ -147,6 +147,9 @@ function RecommendationsModal({
 
 export function App(): ReactNode {
   const [profileId, setProfileId] = useState<ProfileId>("corporate");
+  const [theme, setTheme] = useState<"light" | "dark">(() =>
+    window.localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light",
+  );
   const [modalItem, setModalItem] = useState<PortfolioItem | null>(null);
   const [recommendationIndex, setRecommendationIndex] = useState<number | null>(null);
   const resumeRef = useRef<HTMLElement | null>(null);
@@ -169,6 +172,10 @@ export function App(): ReactNode {
   };
 
   useEffect(() => {
+    window.localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
     window.openPortfolioModal = (itemId: string) =>
       itemId === "recommendations"
         ? setRecommendationIndex(0)
@@ -179,7 +186,7 @@ export function App(): ReactNode {
   }, [profile]);
 
   return (
-    <div className={`portfolio-page portfolio-page--${profileId}`} id="top">
+    <div className={`portfolio-page portfolio-page--${profileId} portfolio-page--${theme}`} id="top">
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Sabrina Poderis, início">
           <span className="brand-mark" aria-hidden="true">✳</span>
@@ -210,12 +217,22 @@ export function App(): ReactNode {
             pessoal
           </button>
         </div>
+        <button
+          className="theme-toggle"
+          type="button"
+          aria-label={`Ativar tema ${theme === "dark" ? "claro" : "escuro"}`}
+          aria-pressed={theme === "dark"}
+          onClick={() => setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark")}
+        >
+          <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
+          <span>{theme === "dark" ? "claro" : "escuro"}</span>
+        </button>
       </header>
 
       <main>
         <section className="hero section-wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow">{profileId === "personal" ? "pessoa, observadora & colecionadora de ideias" : "desenvolvedora full stack · curiosa por natureza"}</p>
+            <p className="eyebrow">{profileId === "personal" ? "observadora & colecionadora de ideias" : "desenvolvedora full stack · curiosa por natureza"}</p>
             <h1 id="hero-title">
               Sabrina Poderis<span className="hero-period">.</span>
               <span className="hero-subtitle">
@@ -234,7 +251,7 @@ export function App(): ReactNode {
               <span aria-hidden="true">↓</span>
             </a>
             <p className="hero-meta">
-              <span>baseada em São Paulo, BR</span>
+              <span>Santo André, BR</span>
               <span>disponível para boas conversas</span>
             </p>
           </div>
@@ -273,7 +290,7 @@ export function App(): ReactNode {
               <h2 id="about-title">
                 {profileId === "personal"
                   ? <>O mesmo mundo.<br />Um outro ponto de vista.</>
-                  : <>Prazer, Sabrina.<br />Design e código para conectar pontos.</>}
+                  : <>Prazer, Poderis.<br />Design e código para conectar pontos.</>}
               </h2>
               <div className="about-copy">
                 {profileId === "personal" ? (
