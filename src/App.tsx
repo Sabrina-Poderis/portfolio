@@ -6,6 +6,12 @@ import {
   type PortfolioItem,
   type ProfileId,
 } from "./data/portfolio";
+import {
+  dinosaurArtist,
+  dinosaurArtistUrl,
+  dinosaurs,
+  PrehistoricGroup,
+} from "./data/dinosaurs";
 import { formatPeriod, resumeData } from "./data/resume";
 import { ResumePage } from "./resume/ResumePage";
 import { openResumePdf } from "./resume/createResumePdf";
@@ -147,6 +153,7 @@ function RecommendationsModal({
 
 export function App(): ReactNode {
   const [profileId, setProfileId] = useState<ProfileId>("corporate");
+  const [dinosaurIndex, setDinosaurIndex] = useState(0);
   const [theme, setTheme] = useState<"light" | "dark">(() =>
     window.localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light",
   );
@@ -161,6 +168,7 @@ export function App(): ReactNode {
     (block): block is Extract<ContentBlock, { type: "paragraph" }> => block.type === "paragraph",
   );
   const currentRole = resumeData.experience[0];
+  const currentDinosaur = dinosaurs[dinosaurIndex];
   const skills = [...new Set(
     resumeData.experience.slice(0, 2).flatMap((experience) =>
       Object.values(experience.skills).flat(),
@@ -270,7 +278,16 @@ export function App(): ReactNode {
                 <small>{profileId === "personal" ? "jogos · arte · ideias" : "produto · tecnologia · pessoas"}</small>
               </div>
             </div>
-            <div className="art-sun" aria-hidden="true">✳</div>
+            {profileId === "personal" ? (
+              <img
+                className="art-dinosaur"
+                src={`${import.meta.env.BASE_URL}assets/dinosaurs/triceratops.png`}
+                alt=""
+                aria-hidden="true"
+              />
+            ) : (
+              <div className="art-sun" aria-hidden="true">✳</div>
+            )}
           </div>
           <div className="hero-index" aria-hidden="true">
             <span>01 — um pouco sobre mim</span>
@@ -308,6 +325,14 @@ export function App(): ReactNode {
                 </div>
               </div>
             </div>
+            {profileId === "personal" && (
+              <img
+                className="about-dinosaur"
+                src={`${import.meta.env.BASE_URL}assets/dinosaurs/brachiosaurus.png`}
+                alt=""
+                aria-hidden="true"
+              />
+            )}
             {profileId === "corporate" && (
               <button className="text-link" type="button" onClick={() => setRecommendationIndex(0)}>
                 Ler recomendações de quem trabalhou comigo <span aria-hidden="true">↗</span>
@@ -336,6 +361,14 @@ export function App(): ReactNode {
                 const content = (
                   <>
                     <span className="project-number">{block.number} / {block.meta}</span>
+                    {profileId === "personal" && (
+                      <img
+                        className="project-dinosaur"
+                        src={`${import.meta.env.BASE_URL}assets/dinosaurs/${index % 2 === 0 ? "styracosaurus" : "stegosaurus"}.png`}
+                        alt=""
+                        aria-hidden="true"
+                      />
+                    )}
                     <span className="project-title">{block.title}</span>
                     <span className="project-description">
                       {profileId === "personal"
@@ -391,25 +424,59 @@ export function App(): ReactNode {
             </div>
             <h2 id="journey-title">{profileId === "personal" ? "Pequenas obsessões." : "O que construí até aqui."}</h2>
             {profileId === "personal" ? (
-              <div className="interest-grid">
-                <article className="interest-card interest-card--list">
-                  <p className="eyebrow">lista sem fim</p>
-                  <h3>Assuntos que sempre me encontram</h3>
-                  <ul>
-                    <li>Jogos e mundos imaginários</li>
-                    <li>Paleoarte e criaturas antigas</li>
-                    <li>Arte pixelada e narrativas</li>
-                  </ul>
+              <section className="dinosaur-carousel" role="group" aria-roledescription="carrossel" aria-label="Coleção de criaturas pré-históricas">
+                <article
+                  className="dinosaur-slide"
+                  key={currentDinosaur.image}
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  <div className="dinosaur-slide__art">
+                    <img
+                      src={`${import.meta.env.BASE_URL}assets/dinosaurs/${currentDinosaur.image}`}
+                      alt={currentDinosaur.name}
+                    />
+                  </div>
+                  <div className="dinosaur-slide__details">
+                    <p className="eyebrow">coleção pré-histórica</p>
+                    <h3>{currentDinosaur.name}</h3>
+                    <div className="dinosaur-slide__labels">
+                      <span className="diet-tag">
+                        {currentDinosaur.diet}
+                      </span>
+                      <span className="dinosaur-group">{currentDinosaur.group}</span>
+                    </div>
+                    <aside className="dinosaur-callout">
+                      <p>{currentDinosaur.description}</p>
+                    </aside>
+                    <footer className="dinosaur-slide__credit">
+                      Arte por{" "}
+                      <a href={dinosaurArtistUrl} target="_blank" rel="noreferrer">
+                        {dinosaurArtist} / Flaticon
+                      </a>
+                    </footer>
+                  </div>
                 </article>
-                <article className="interest-card interest-card--number">
-                  <span>∞</span>
-                  <p>curiosidades para explorar</p>
-                </article>
-                <article className="interest-card interest-card--quote">
-                  <p className="eyebrow">nota para mim</p>
-                  <p>Nem tudo precisa virar projeto.<br />Às vezes, é só pra sentir.</p>
-                </article>
-              </div>
+                <div className="dinosaur-carousel__controls">
+                  <button
+                    type="button"
+                    onClick={() => setDinosaurIndex((index) => (index - 1 + dinosaurs.length) % dinosaurs.length)}
+                    aria-label="Criatura anterior"
+                  >
+                    ←
+                  </button>
+                  <span aria-live="polite">
+                    {String(dinosaurIndex + 1).padStart(2, "0")} / {String(dinosaurs.length).padStart(2, "0")}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setDinosaurIndex((index) => (index + 1) % dinosaurs.length)}
+                    aria-label="Próxima criatura"
+                  >
+                    →
+                  </button>
+                </div>
+              </section>
             ) : (
               <div className="experience-list">
                 <ol className="experience-timeline" aria-label="Linha do tempo profissional">
@@ -476,6 +543,16 @@ export function App(): ReactNode {
             </nav>
             <footer className="site-footer">
               <span>© {new Date().getFullYear()} Sabrina Poderis · feito com intenção</span>
+              {profileId === "personal" && (
+                <a
+                  className="footer-credit"
+                  href="https://www.flaticon.com/authors/magnific"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  ícones: Magnific / Flaticon
+                </a>
+              )}
               <a href="#top">de volta ao início ↑</a>
             </footer>
           </div>

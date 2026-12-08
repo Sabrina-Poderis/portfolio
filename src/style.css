@@ -344,6 +344,18 @@ a:focus-visible {
   font-size: 40px;
 }
 
+.art-dinosaur {
+  position: absolute;
+  z-index: 2;
+  right: -46px;
+  bottom: 58px;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  filter: drop-shadow(4px 5px 0 rgb(31 32 65 / 16%));
+  transform: rotate(-5deg);
+}
+
 .art-note {
   padding: 16px 20px 14px;
   display: grid;
@@ -388,9 +400,23 @@ a:focus-visible {
 }
 
 .about-section {
+  position: relative;
+  overflow: hidden;
   padding-block: 76px 86px;
   color: var(--surface-text);
   background: var(--blue);
+}
+
+.about-dinosaur {
+  position: absolute;
+  right: max(16px, calc((100% - var(--content)) / 2 - 50px));
+  bottom: -18px;
+  width: 210px;
+  height: 210px;
+  object-fit: contain;
+  opacity: 0.3;
+  transform: rotate(3deg);
+  pointer-events: none;
 }
 
 .about-section .eyebrow {
@@ -551,6 +577,25 @@ a:focus-visible {
 .project-card--3 {
   color: var(--surface-text);
   background: var(--aqua);
+}
+
+.project-dinosaur {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 12px;
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  opacity: 0.42;
+  transform: rotate(4deg);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.project-card:hover .project-dinosaur {
+  opacity: 0.62;
+  transform: rotate(0deg) translateY(-3px);
 }
 
 .portfolio-page--dark .project-card--3 {
@@ -733,83 +778,162 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
-.interest-grid {
-  display: grid;
-  grid-template-columns: 1.45fr 0.7fr 1fr;
-  grid-template-rows: minmax(160px, auto) minmax(150px, auto);
-  gap: 16px;
+.dinosaur-carousel {
+  max-width: 900px;
+  margin: 30px auto 0;
 }
 
-.interest-card {
+.dinosaur-slide {
   min-width: 0;
-  padding: 22px;
-  border-radius: 16px;
-}
-
-.interest-card--list {
-  grid-row: span 2;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr);
+  overflow: hidden;
+  border: 1px solid rgb(var(--surface-rgb) / 20%);
+  border-radius: 20px;
   color: var(--text);
   background: var(--paper);
+  box-shadow: 5px 7px 0 rgb(0 0 0 / 16%);
+  animation: dinosaur-slide-in 320ms ease both;
 }
 
-.interest-card--list .eyebrow {
+@keyframes dinosaur-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.dinosaur-slide__art {
+  min-width: 0;
+  padding: clamp(18px, 4vw, 34px);
+  display: grid;
+  place-items: center;
+  background: var(--paper-deep);
+}
+
+.dinosaur-slide__art img {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  object-fit: contain;
+}
+
+.dinosaur-slide__details {
+  min-width: 0;
+  padding: clamp(22px, 4vw, 38px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.dinosaur-slide__details .eyebrow {
+  margin: 0 0 12px;
   color: var(--purple);
 }
 
-.interest-card h3 {
-  margin: 0 0 19px;
-  font-family: var(--display);
-  font-size: 24px;
-  font-weight: 500;
-}
-
-.interest-card ul {
+.dinosaur-slide__details h3 {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.interest-card li {
-  padding: 12px 0;
-  border-top: 1px solid rgb(var(--text-rgb) / 16%);
   font-family: var(--display);
-  font-size: 17px;
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
 }
 
-.interest-card--number {
+.dinosaur-slide__labels {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.diet-tag,
+.dinosaur-group {
+  padding: 8px 12px;
+  border: 1px solid rgb(var(--text-rgb) / 25%);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.diet-tag {
+  border-color: transparent;
   color: var(--ink);
   background: var(--accent);
 }
 
-.interest-card--number span {
-  display: block;
-  font-family: var(--display);
-  font-size: 68px;
-  line-height: 0.9;
+.dinosaur-callout {
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px 17px;
+  border-left: 4px solid var(--ink);
+  border-radius: 0 12px 12px 0;
+  color: var(--ink);
+  background: var(--accent);
 }
 
-.interest-card--number p {
-  margin: 12px 0 0;
+.dinosaur-callout span {
   font-family: var(--mono);
   font-size: 9px;
   text-transform: uppercase;
 }
 
-.interest-card--quote {
-  grid-column: 2 / 4;
-  color: var(--surface-text);
-  background: var(--blue);
-}
-
-.interest-card--quote .eyebrow {
-  color: var(--yellow);
-}
-
-.interest-card--quote > p:last-child {
-  margin: 24px 0 0;
+.dinosaur-callout p {
+  margin: 7px 0 0;
   font-family: var(--display);
-  font-size: clamp(20px, 3vw, 28px);
-  line-height: 1.1;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.dinosaur-slide__credit {
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--text-subtle);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.dinosaur-slide__credit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dinosaur-carousel__controls {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--surface-text);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.dinosaur-carousel__controls button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--accent);
+  cursor: pointer;
+  font-size: 19px;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.dinosaur-carousel__controls button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
 }
 
 .resume-cta-section {
@@ -929,6 +1053,16 @@ a:focus-visible {
   font-family: var(--mono);
   font-size: 9px;
   text-transform: uppercase;
+}
+
+.footer-credit {
+  margin-left: auto;
+  opacity: 0.68;
+  transition: opacity 180ms ease;
+}
+
+.footer-credit:hover {
+  opacity: 1;
 }
 
 /* Modal windows */
@@ -1423,6 +1557,13 @@ a:focus-visible {
     font-size: 32px;
   }
 
+  .art-dinosaur {
+    right: -10px;
+    bottom: 42px;
+    width: 112px;
+    height: 112px;
+  }
+
   .art-note {
     padding: 13px 15px 11px;
   }
@@ -1442,6 +1583,13 @@ a:focus-visible {
 
   .about-section {
     padding-block: 56px;
+  }
+
+  .about-dinosaur {
+    right: -24px;
+    bottom: -52px;
+    width: 160px;
+    height: 160px;
   }
 
   .work-section {
@@ -1494,6 +1642,11 @@ a:focus-visible {
   .project-card {
     min-height: 240px;
     padding: 20px;
+  }
+
+  .project-dinosaur {
+    width: 96px;
+    height: 96px;
   }
 
   .project-title {
@@ -1550,37 +1703,37 @@ a:focus-visible {
     font-size: clamp(38px, 10vw, 54px);
   }
 
-  .interest-grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    gap: 11px;
+  .dinosaur-carousel {
+    margin-top: 22px;
   }
 
-  .interest-card {
-    padding: 17px;
+  .dinosaur-slide {
+    grid-template-columns: 1fr;
   }
 
-  .interest-card--list {
-    grid-column: 1 / 3;
-    grid-row: auto;
+  .dinosaur-slide__art {
+    padding: 16px;
   }
 
-  .interest-card--number {
-    min-height: 145px;
+  .dinosaur-slide__art img {
+    max-width: 250px;
   }
 
-  .interest-card--number span {
-    font-size: 59px;
+  .dinosaur-slide__details {
+    padding: 21px;
   }
 
-  .interest-card--quote {
-    grid-column: auto;
-    min-height: 145px;
+  .dinosaur-slide__details h3 {
+    font-size: clamp(30px, 9vw, 40px);
   }
 
-  .interest-card--quote > p:last-child {
-    margin-top: 12px;
-    font-size: 19px;
+  .dinosaur-callout {
+    margin-top: 18px;
+  }
+
+  .dinosaur-carousel__controls button {
+    width: 38px;
+    height: 38px;
   }
 
   .contact-section {
@@ -1618,6 +1771,10 @@ a:focus-visible {
     flex-direction: column;
     gap: 7px;
     font-size: 8px;
+  }
+
+  .footer-credit {
+    margin-left: 0;
   }
 
   .modal {
