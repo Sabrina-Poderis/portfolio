@@ -54,7 +54,7 @@ export const resumeData: ResumeData = {
   experience: [
     {
       role: "Desenvolvedora Full Stack Plena", company: "ACT Digital (cliente: Globo)", companyUrl: "https://www.actdigital.com",
-      period: { start: "05/2025", end: null },
+      period: { start: "05/2025", end: "11/2026" },
       summary: "Desenvolvi soluções para plataformas web, com foco em performance, acessibilidade e escalabilidade, utilizando React.js, TypeScript e Go.",
       bullets: [
         "Desenvolvendo soluções nas plataformas de backstage dos produtos globo (G1, GE, GShow).",
@@ -64,7 +64,8 @@ export const resumeData: ResumeData = {
         Frontend: ["React.js", "TypeScript", "Material UI", "HTML", "CSS"],
         Backend: ["Node.js", "Go"],
         Infraestrutura: ["Tsuru", "Gitlab", "Docker", "Git"],
-        Metodologias: ["Agile", "Scrum"], Ferramentas: ["Slack", "Jira", "Confluence", "Figma"],
+        Metodologias: ["Agile", "Scrum"], 
+        Ferramentas: ["Slack", "Jira", "Confluence", "Figma"],
       },
     },
     {
@@ -81,7 +82,8 @@ export const resumeData: ResumeData = {
         Frontend: ["React.js", "React Native", "TypeScript", "Redux.js", "Storybook", "Styled Components", "HTML", "CSS"],
         Backend: ["Node.js", "REST"], "Banco de Dados": ["MongoDB", "SQL", "MySQL"],
         Infraestrutura: ["Azure DevOps", "AWS", "Docker", "Dynatrace", "Datadog", "Git"],
-        Metodologias: ["Agile", "Scrum"], Ferramentas: ["Firebase", "Microsoft Office", "Figma", "Adobe XD"],
+        Metodologias: ["Agile", "Scrum"], 
+        Ferramentas: ["Firebase", "Microsoft Office", "Figma", "Adobe XD"],
       },
     },
     {
@@ -93,7 +95,13 @@ export const resumeData: ResumeData = {
         "Estruturei a documentação técnica dos sistemas, padronizando processos internos e melhorando a eficiência da equipe.",
         "Atuei em uma equipe reduzida, sendo responsável por garantir a continuidade e modernização de sistemas legados.",
       ],
-      skills: { Frontend: ["Vue.js", "JavaScript", "HTML", "CSS", "Bootstrap"], Backend: ["PHP", "Laravel"], "Banco de Dados": ["SQL", "MySQL", "Microsoft SQL Server"], Infraestrutura: ["Git", "GitLab"], Ferramentas: ["Microsoft Office"] },
+      skills: { 
+        Frontend: ["Vue.js", "JavaScript", "HTML", "CSS", "Bootstrap"], 
+        Backend: ["PHP", "Laravel"], 
+        "Banco de Dados": ["SQL", "MySQL", "Microsoft SQL Server"], 
+        Infraestrutura: ["Git", "GitLab"], 
+        Ferramentas: ["Microsoft Office"] 
+      },
     },
     {
       role: "Estagiária de Programação", company: "Turim", companyUrl: "https://site.turimsoft.com.br",
@@ -103,7 +111,12 @@ export const resumeData: ResumeData = {
         "Prestei suporte e manutenção a sistemas PHP legados em uma empresa do setor fiscal.",
         "Iniciei a formalização da documentação técnica dos sistemas, estruturando um material interno que foi adotado pela empresa.",
       ],
-      skills: { Frontend: ["JavaScript", "HTML", "CSS"], Backend: ["PHP", "Python"], "Banco de Dados": ["SQL", "MySQL", "Microsoft SQL Server"], Ferramentas: ["Microsoft Office"] },
+      skills: { 
+        Frontend: ["JavaScript", "HTML", "CSS"], 
+        Backend: ["PHP", "Python"], 
+        "Banco de Dados": ["SQL", "MySQL", "Microsoft SQL Server"], 
+        Ferramentas: ["Microsoft Office"] 
+      },
     },
   ],
   education: { course: "Análise e Desenvolvimento de Sistemas", institution: "Fatec São Caetano do Sul - Antônio Russo", period: { start: "01/2017", end: "12/2020" } },
