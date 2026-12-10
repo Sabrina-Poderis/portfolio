@@ -12,7 +12,7 @@ export function ResumePage({ data, pageRef }: ResumePageProps): ReactNode {
     <article className="resume-page" ref={pageRef}>
       <header className="resume-header">
         <div>
-          <p className="resume-eyebrow">curriculo_sabrina_poderis.pdf</p>
+          <p className="resume-eyebrow">cv_poderis.pdf</p>
           <h1>{data.name}</h1>
           <p className="resume-role">{data.role}</p>
         </div>

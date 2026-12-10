@@ -14,7 +14,7 @@ import {
 } from "./data/dinosaurs";
 import { formatPeriod, resumeData } from "./data/resume";
 import { ResumePage } from "./resume/ResumePage";
-import { openResumePdf } from "./resume/createResumePdf";
+import { downloadResumePdf } from "./resume/createResumePdf";
 
 function renderBlock(block: ContentBlock, onResumeClick: () => void): ReactNode {
   if (block.type === "paragraph") return <p key={block.text}>{block.text}</p>;
@@ -172,7 +172,7 @@ export function App(): ReactNode {
   )];
 
   const handleResumeClick = (): void => {
-    if (resumeRef.current) void openResumePdf(resumeRef.current);
+    if (resumeRef.current) void downloadResumePdf(resumeRef.current);
   };
 
   useEffect(() => {
