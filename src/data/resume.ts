@@ -65,7 +65,7 @@ export const resumeData: ResumeData = {
         Backend: ["Node.js", "Go"],
         Infraestrutura: ["Tsuru", "Gitlab", "Docker", "Git"],
         Metodologias: ["Agile", "Scrum"], 
-        Ferramentas: ["Slack", "Jira", "Confluence", "Figma"],
+        Ferramentas: ["Slack", "Jira", "Confluence", "Figma", "Copilot", "APM (Agent Package Manager)"],
       },
     },
     {
