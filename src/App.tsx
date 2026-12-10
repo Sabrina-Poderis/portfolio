@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   portfolioProfiles,
-  recommendations,
   type ContentBlock,
   type PortfolioItem,
   type ProfileId,
 } from "./data/portfolio";
+import { recommendations } from "./data/recommendations";
 import {
   dinosaurArtist,
   dinosaurArtistUrl,
@@ -91,43 +91,39 @@ function PortfolioModal({
   );
 }
 
-function RecommendationsModal({
+function recommendationImageSrc(src: string): string {
+  return /^https?:\/\//i.test(src)
+    ? src
+    : `${import.meta.env.BASE_URL}${src.replace(/^\/+/, "")}`;
+}
+
+function RecommendationsSection({
   index,
   onChange,
-  onClose,
 }: {
   index: number;
   onChange: (nextIndex: number) => void;
-  onClose: () => void;
 }): ReactNode {
+  const card = recommendations[index];
+
   return (
-    <div className="modal is-open" aria-hidden="false">
-      <button className="modal-backdrop" type="button" onClick={onClose} aria-label="Fechar janela" />
-      <section className="modal-card recommendations-modal" role="dialog" aria-modal="true" aria-labelledby="recommendations-title">
-        <button className="modal-close" type="button" onClick={onClose} aria-label="Fechar">×</button>
+    <section className="recommendations-section" id="recomendacoes" aria-labelledby="recommendations-title">
+      <div className="section-wrap">
+        <div className="section-heading">
+          <p className="eyebrow">04 / recomendações</p>
+          <span className="section-side-note">palavras de quem já trabalhou comigo</span>
+        </div>
         <p className="eyebrow">cartas / recomendações</p>
         <h2 id="recommendations-title">Quem já trabalhou comigo</h2>
-        <div className="recommendation-deck" aria-live="polite">
-          {recommendations.map((card, cardIndex) => {
-            const offset = (cardIndex - index + recommendations.length) % recommendations.length;
-            return (
-              <article
-                className={`recommendation-card recommendation-card--${offset}`}
-                key={card.name}
-                aria-hidden={offset !== 0}
-              >
-                <img
-                  src={`${import.meta.env.BASE_URL}assets/recommendations/${card.image.src}`}
-                  alt={card.image.alt}
-                />
-                <div className="recommendation-card__content">
-                  <p className="recommendation-card__role">{card.role}</p>
-                  <h3>{card.name}</h3>
-                  <blockquote>“{card.text}”</blockquote>
-                </div>
-              </article>
-            );
-          })}
+        <div className="recommendation-carousel" role="region" aria-roledescription="carrossel" aria-label="Recomendações profissionais">
+          <article className="recommendation-card" aria-live="polite">
+            <img src={recommendationImageSrc(card.image.src)} alt={card.image.alt} />
+            <div className="recommendation-card__content">
+              <p className="recommendation-card__role">{card.role}</p>
+              <h3>{card.name}</h3>
+              <blockquote>“{card.text}”</blockquote>
+            </div>
+          </article>
         </div>
         <div className="recommendations-controls">
           <button
@@ -146,8 +142,8 @@ function RecommendationsModal({
             →
           </button>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
 
@@ -158,7 +154,7 @@ export function App(): ReactNode {
     window.localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light",
   );
   const [modalItem, setModalItem] = useState<PortfolioItem | null>(null);
-  const [recommendationIndex, setRecommendationIndex] = useState<number | null>(null);
+  const [recommendationIndex, setRecommendationIndex] = useState(0);
   const resumeRef = useRef<HTMLElement | null>(null);
   const profile = portfolioProfiles[profileId];
   const projectsItem = profile.items.find((item) => item.id === "projects");
@@ -184,10 +180,14 @@ export function App(): ReactNode {
   }, [theme]);
 
   useEffect(() => {
-    window.openPortfolioModal = (itemId: string) =>
-      itemId === "recommendations"
-        ? setRecommendationIndex(0)
-        : setModalItem(profile.items.find((item) => item.id === itemId) ?? null);
+    window.openPortfolioModal = (itemId: string) => {
+      if (itemId === "recommendations") {
+        document.getElementById("recomendacoes")?.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      setModalItem(profile.items.find((item) => item.id === itemId) ?? null);
+    };
     return () => {
       window.openPortfolioModal = undefined;
     };
@@ -204,6 +204,7 @@ export function App(): ReactNode {
           <a href="#sobre">sobre</a>
           <a href="#trabalho">{profileId === "personal" ? "criações" : "trabalho"}</a>
           <a href="#trajetoria">{profileId === "personal" ? "universo" : "trajetória"}</a>
+          {profileId === "corporate" && <a href="#recomendacoes">recomendações</a>}
           {profileId === "corporate" && <a href="#curriculo">currículo</a>}
           <a href="#contato">contato</a>
         </nav>
@@ -334,9 +335,9 @@ export function App(): ReactNode {
               />
             )}
             {profileId === "corporate" && (
-              <button className="text-link" type="button" onClick={() => setRecommendationIndex(0)}>
+              <a className="text-link" href="#recomendacoes">
                 Ler recomendações de quem trabalhou comigo <span aria-hidden="true">↗</span>
-              </button>
+              </a>
             )}
           </div>
         </section>
@@ -506,10 +507,14 @@ export function App(): ReactNode {
         </section>
 
         {profileId === "corporate" && (
+          <RecommendationsSection index={recommendationIndex} onChange={setRecommendationIndex} />
+        )}
+
+        {profileId === "corporate" && (
           <section className="resume-cta-section" id="curriculo" aria-labelledby="resume-cta-title">
             <div className="section-wrap resume-cta-wrap">
               <div className="resume-cta-copy">
-                <p className="eyebrow">04 / currículo</p>
+                <p className="eyebrow">05 / currículo</p>
                 <h2 id="resume-cta-title">Minha trajetória profissional, em detalhes.</h2>
                 <p>Experiências, projetos, habilidades e formação reunidos em um só lugar.</p>
               </div>
@@ -522,7 +527,7 @@ export function App(): ReactNode {
 
         <section className="contact-section" id="contato" aria-labelledby="contact-title">
           <div className="section-wrap contact-wrap">
-            <p className="eyebrow">{profileId === "personal" ? "04 / vamos conversar?" : "05 / vamos conversar?"}</p>
+            <p className="eyebrow">{profileId === "personal" ? "04 / vamos conversar?" : "06 / vamos conversar?"}</p>
             <h2 id="contact-title">
               {profileId === "personal"
                 ? <>Tem uma boa<br />recomendação?</>
@@ -563,13 +568,6 @@ export function App(): ReactNode {
         <ResumePage data={resumeData} pageRef={(element) => { resumeRef.current = element; }} />
       </div>
       <PortfolioModal item={modalItem} onClose={() => setModalItem(null)} onResumeClick={handleResumeClick} />
-      {recommendationIndex !== null && (
-        <RecommendationsModal
-          index={recommendationIndex}
-          onChange={setRecommendationIndex}
-          onClose={() => setRecommendationIndex(null)}
-        />
-      )}
     </div>
   );
 }
