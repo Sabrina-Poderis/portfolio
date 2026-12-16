@@ -67,6 +67,15 @@ export function ResumePage({ data, pageRef }: ResumePageProps): ReactNode {
           <span>{formatPeriod(data.education.period)}</span>
         </div>
       </section>
+
+      <section className="resume-section resume-languages">
+        <h2>Idiomas</h2>
+        {data.languages.map((language) => (
+          <p key={language.language}>
+            <strong>{language.language}:</strong> {language.level}
+          </p>
+        ))}
+      </section>
     </article>
   );
 }

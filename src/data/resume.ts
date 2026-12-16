@@ -119,5 +119,9 @@ export const resumeData: ResumeData = {
       },
     },
   ],
+  languages: [
+    { language: "Inglês", level: "Avançado" },
+    { language: "Espanhol", level: "Básico" },
+  ],
   education: { course: "Análise e Desenvolvimento de Sistemas", institution: "Fatec São Caetano do Sul - Antônio Russo", period: { start: "01/2017", end: "12/2020" } },
 };

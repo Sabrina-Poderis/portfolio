@@ -27,6 +27,10 @@ export interface ResumeData {
   };
   summary: string[];
   experience: ResumeExperience[];
+  languages: Array<{
+    language: string;
+    level: string;
+  }>;
   education: {
     course: string;
     institution: string;
