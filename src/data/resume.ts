@@ -38,7 +38,7 @@ export function formatPeriod(period: DatePeriod, today = new Date()): string {
 export const resumeData: ResumeData = {
   name: "Sabrina Poderis",
   role: "Desenvolvedora Full Stack",
-  address: "Santo André - SP",
+  address: "Santo André - SP (disponível para mudança para a região de Campinas)",
   contact: {
     github: "https://github.com/Sabrina-Poderis",
     email: "sabrina.poderis@gmail.com",
@@ -58,12 +58,13 @@ export const resumeData: ResumeData = {
       summary: "Desenvolvi soluções para plataformas web, com foco em performance, acessibilidade e escalabilidade, utilizando React.js, TypeScript e Go.",
       bullets: [
         "Desenvolvendo soluções nas plataformas de backstage dos produtos globo (G1, GE, GShow).",
-        "Implementando features performáticas, acessíveis e escaláveis em ambientes de alta demanda."
+        "Implementando features performáticas e acessíveis em sistemas distribuídos, escaláveis e de alta disponibilidade para garantir robustez e eficiência em ambientes de alta demanda.",
+        "Utilizando e mantendo testes unitários, de integração e end-to-end (E2E) para garantir a qualidade do software."
       ],
       skills: {
         Frontend: ["React.js", "TypeScript", "Material UI", "HTML", "CSS"],
         Backend: ["Node.js", "Go"],
-        Infraestrutura: ["Tsuru", "Gitlab", "Docker", "Git"],
+        Infraestrutura: ["GCP", "Tsuru", "Gitlab", "Docker", "Git"],
         Metodologias: ["Agile", "Scrum"], 
         Ferramentas: ["Slack", "Jira", "Confluence", "Figma", "Copilot", "APM (Agent Package Manager)"],
       },
