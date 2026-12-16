@@ -57,9 +57,9 @@ export const resumeData: ResumeData = {
       period: { start: "05/2025", end: "11/2026" },
       summary: "Desenvolvi soluções para plataformas web, com foco em performance, acessibilidade e escalabilidade, utilizando React.js, TypeScript e Go.",
       bullets: [
-        "Desenvolvendo soluções nas plataformas de backstage dos produtos globo (G1, GE, GShow).",
-        "Implementando features performáticas e acessíveis em sistemas distribuídos, escaláveis e de alta disponibilidade para garantir robustez e eficiência em ambientes de alta demanda.",
-        "Utilizando e mantendo testes unitários, de integração e end-to-end (E2E) para garantir a qualidade do software."
+        "Desenvolvi soluções nas plataformas de backstage dos produtos Globo (G1, GE e GShow).",
+        "Implementei features performáticas e acessíveis em sistemas distribuídos, escaláveis e de alta disponibilidade, garantindo robustez e eficiência em ambientes de alta demanda.",
+        "Utilizei e mantive testes unitários, de integração e end-to-end (E2E) para garantir a qualidade do software."
       ],
       skills: {
         Frontend: ["React.js", "TypeScript", "Material UI", "HTML", "CSS"],
