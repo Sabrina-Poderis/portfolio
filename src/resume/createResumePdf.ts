@@ -19,11 +19,9 @@ export async function downloadResumePdf(sourceElement: HTMLElement): Promise<voi
   const printableHeight = PAGE_HEIGHT - TOP_MARGIN - BOTTOM_MARGIN;
   const sourceScale = sourceCanvas.width / sourceElement.getBoundingClientRect().width;
   const sourceTop = sourceElement.getBoundingClientRect().top;
-  const finalResumeEntry = sourceElement.querySelector<HTMLElement>(
-    ".resume-education > .resume-experience-heading",
-  );
+  const finalResumeEntry = sourceElement.querySelector<HTMLElement>(".resume-languages");
   if (!finalResumeEntry) {
-    throw new Error("Não foi possível localizar a formação acadêmica no currículo.");
+    throw new Error("Não foi possível localizar os idiomas no currículo.");
   }
 
   const contentBottom = Math.min(
@@ -37,7 +35,7 @@ export async function downloadResumePdf(sourceElement: HTMLElement): Promise<voi
 
   const pageBoundaries = [
     ...Array.from(sourceElement.querySelectorAll<HTMLElement>(
-      ".resume-header, .resume-summary, .resume-experience, .resume-education",
+      ".resume-header, .resume-summary, .resume-experience, .resume-education, .resume-languages",
     )).map((element) => Math.ceil((element.getBoundingClientRect().bottom - sourceTop) * sourceScale)),
     contentBottom,
   ].filter((boundary) => boundary <= contentBottom)

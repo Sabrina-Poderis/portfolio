@@ -17,6 +17,7 @@ export function ResumePage({ data, pageRef }: ResumePageProps): ReactNode {
           <p className="resume-role">{data.role}</p>
         </div>
         <div className="resume-contact">
+          <span>{data.address}</span>
           <a href={`mailto:${data.contact.email}`}>{data.contact.email}</a>
           <a href={data.contact.github}>{data.contact.github.replace("https://", "")}</a>
           <a href={data.contact.linkedin}>{data.contact.linkedin.replace("https://www.", "")}</a>

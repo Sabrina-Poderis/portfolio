@@ -1349,6 +1349,11 @@ a:focus-visible {
   text-align: right;
 }
 
+.resume-contact span {
+  max-width: 220px;
+  color: var(--ink);
+}
+
 .resume-contact a,
 .resume-experience-heading a {
   color: var(--blue);
