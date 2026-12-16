@@ -19,23 +19,43 @@ export function ResumePage({ data, pageRef }: ResumePageProps): ReactNode {
         <div className="resume-contact">
           <span>{data.address}</span>
           <a href={`mailto:${data.contact.email}`}>{data.contact.email}</a>
-          <a href={data.contact.github}>{data.contact.github.replace("https://", "")}</a>
-          <a href={data.contact.linkedin}>{data.contact.linkedin.replace("https://www.", "")}</a>
-          <a href={data.contact.website}>{data.contact.website.replace("https://", "")}</a>
+          <a href={data.contact.github}>
+            {data.contact.github.replace("https://", "")}
+          </a>
+          <a href={data.contact.linkedin}>
+            {data.contact.linkedin.replace("https://www.", "")}
+          </a>
+          <a href={data.contact.website}>
+            {data.contact.website.replace("https://", "")}
+          </a>
         </div>
       </header>
 
       <section className="resume-section resume-summary">
         <h2>Sobre mim</h2>
         <ul>
-          {data.summary.map((item) => <li key={item}>{item}</li>)}
+          {data.summary.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
+      </section>
+
+      <section className="resume-section resume-languages">
+        <h2>Idiomas</h2>
+        {data.languages.map((language) => (
+          <p key={language.language}>
+            <strong>{language.language}:</strong> {language.level}
+          </p>
+        ))}
       </section>
 
       <section className="resume-section">
         <h2>Experiência profissional</h2>
         {data.experience.map((experience) => (
-          <article className="resume-experience" key={`${experience.company}-${experience.role}`}>
+          <article
+            className="resume-experience"
+            key={`${experience.company}-${experience.role}`}
+          >
             <div className="resume-experience-heading">
               <div>
                 <h3>{experience.role}</h3>
@@ -45,7 +65,9 @@ export function ResumePage({ data, pageRef }: ResumePageProps): ReactNode {
             </div>
             <p>{experience.summary}</p>
             <ul>
-              {experience.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+              {experience.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
             </ul>
             <div className="resume-skills">
               {Object.entries(experience.skills).map(([group, skills]) => (
@@ -67,15 +89,6 @@ export function ResumePage({ data, pageRef }: ResumePageProps): ReactNode {
           </div>
           <span>{formatPeriod(data.education.period)}</span>
         </div>
-      </section>
-
-      <section className="resume-section resume-languages">
-        <h2>Idiomas</h2>
-        {data.languages.map((language) => (
-          <p key={language.language}>
-            <strong>{language.language}:</strong> {language.level}
-          </p>
-        ))}
       </section>
     </article>
   );
