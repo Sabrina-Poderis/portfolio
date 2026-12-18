@@ -58,6 +58,10 @@ export const resumeData: ResumeData = {
       summary: "Desenvolvi soluções para plataformas web, com foco em performance, acessibilidade e escalabilidade, utilizando React.js, TypeScript e Go.",
       bullets: [
         "Desenvolvi soluções nas plataformas de backstage dos produtos Globo (G1, GE e GShow).",
+        "Atuei em uma equipe responsável por coletar e analisar comentários de matérias do G1, interpretando feedback do público e transformando esses dados em informações sobre percepções e sentimentos relacionados às notícias atráves de inteligência artificial e aprendizado de máquina.",
+        "Participei da construção do zero de aplicações para um produto novo, utilizando tecnologias modernas, boas práticas e colaboração frequente com a equipe responsável pela ferramenta utilizada para gerar o frontend.",
+        "Contribuí com a evolução da ferramenta de frontend da área por meio de feedbacks contínuos, participações em reuniões técnicas e apresentações sobre a experiência de uso e funcionalidades disponíveis.",
+        "Passei a integrar uma equipe de suporte às ferramentas usadas pelos editores para distribuição de matérias nas redes sociais",
         "Implementei features performáticas e acessíveis em sistemas distribuídos, escaláveis e de alta disponibilidade, garantindo robustez e eficiência em ambientes de alta demanda.",
         "Utilizei e mantive testes unitários, de integração e end-to-end (E2E) para garantir a qualidade do software."
       ],
@@ -75,7 +79,8 @@ export const resumeData: ResumeData = {
       summary: "Desenvolvi soluções para plataformas web e mobile com React.js, React Native e TypeScript, garantindo escalabilidade, qualidade de código e otimização de processos.",
       bullets: [
         "Liderei a manutenção e evolução de um site para exames genéticos personalizados, colaborando diretamente com POs e stakeholders para alinhar objetivos técnicos e de negócio.",
-        "Atuei na modernização do app Meu Einstein, garantindo compatibilidade entre React e Flutter e implementando feature flags para um rollout seguro.",
+        "Implementei uma solução híbrida com React e Flutter no app Meu Einstein para evitar a recriação imediata das funcionalidades já existentes em Flutter.",
+        "Mantive a compatibilidade entre as tecnologias e implementei feature flags para um rollout seguro, enquanto a longo prazo migração completa para React foi planejada devido ao maior custo e complexidade de manutenção da aplicação híbrida.",
         "Desenvolvi features estratégicas para a agenda médica, otimizando o fluxo de trabalho para secretárias e médicos e integrando novos serviços ao ecossistema.",
         "Implementei e expandi a cultura de documentação técnica dentro da equipe, estruturando changelogs e wikis para facilitar a manutenção e onboarding de novos membros.",
       ],
